@@ -8,11 +8,11 @@ on:
         required: true
         default: '1'
   schedule:
-    # 第一段：SGT 01:40 - 07:15 (UTC 17:40，跑 335 分钟)
+    # 第一段：SGT 01:40 - 07:25 (UTC 17:40，跑 345 分钟)
     - cron: '40 17 * * *'
-    # 第二段：SGT 07:40 - 11:20 (UTC 23:40，跑 220 分钟)
+    # 第二段：SGT 07:40 - 11:40 (UTC 23:40，跑 240 分钟，与第三段重叠 25 分钟)
     - cron: '40 23 * * *'
-    # 第三段：SGT 11:15 - 14:00 (UTC 03:15，跑 165 分钟)
+    # 第三段：SGT 11:15 - 14:15 (UTC 03:15，跑 180 分钟)
     - cron: '15 3 * * *'
 
 jobs:
@@ -38,13 +38,13 @@ jobs:
             MINS="${{ github.event.inputs.duration_minutes }}"
             SEG="manual_test"
           elif [ "${{ github.event.schedule }}" = "40 17 * * *" ]; then
-            MINS=335
+            MINS=345
             SEG="seg1_early"
           elif [ "${{ github.event.schedule }}" = "40 23 * * *" ]; then
-            MINS=220
+            MINS=240
             SEG="seg2_main"
           else
-            MINS=165
+            MINS=180
             SEG="seg3_late"
           fi
           echo "Running segment=$SEG for $MINS minutes..."
