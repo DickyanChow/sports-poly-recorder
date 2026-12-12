@@ -1,1 +1,1 @@
-# nhl-poly-recorder
+# sports-poly-recorder
