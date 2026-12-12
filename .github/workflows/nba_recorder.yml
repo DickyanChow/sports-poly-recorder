@@ -1,0 +1,54 @@
+name: NBA Polymarket L2 Recorder
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: '手动试跑时长（分钟）'
+        required: true
+        default: '1'
+  schedule:
+    # 第一段：SGT 05:40 - 10:20 (UTC 21:40，跑 280 分钟，与第二段重叠 25 分钟)
+    - cron: '40 21 * * *'
+    # 第二段：SGT 09:55 - 14:15 (UTC 01:55，跑 260 分钟)
+    - cron: '55 1 * * *'
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests pandas
+
+      - name: Run NBA L2 recorder
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MINS="${{ github.event.inputs.duration_minutes }}"
+            SEG="manual_test"
+          elif [ "${{ github.event.schedule }}" = "40 21 * * *" ]; then
+            MINS=280
+            SEG="nba_seg1_early"
+          else
+            MINS=260
+            SEG="nba_seg2_late"
+          fi
+          echo "Running segment=$SEG for $MINS minutes..."
+          python record_nba.py --minutes "$MINS" --segment "$SEG"
+
+      - name: Upload recorded CSVs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nba-l2-data-${{ github.run_id }}
+          path: output/*.csv
+          retention-days: 14
