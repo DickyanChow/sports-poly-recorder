@@ -1,0 +1,59 @@
+name: NHL Polymarket L2 Recorder
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration_minutes:
+        description: '手动试跑时长（分钟）'
+        required: true
+        default: '1'
+  schedule:
+    # 第一段：SGT 01:40 - 07:15 (UTC 17:40，跑 335 分钟)
+    - cron: '40 17 * * *'
+    # 第二段：SGT 07:40 - 11:20 (UTC 23:40，跑 220 分钟)
+    - cron: '40 23 * * *'
+    # 第三段：SGT 11:15 - 14:00 (UTC 03:15，跑 165 分钟)
+    - cron: '15 3 * * *'
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests pandas
+
+      - name: Run NHL L2 recorder
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MINS="${{ github.event.inputs.duration_minutes }}"
+            SEG="manual_test"
+          elif [ "${{ github.event.schedule }}" = "40 17 * * *" ]; then
+            MINS=335
+            SEG="seg1_early"
+          elif [ "${{ github.event.schedule }}" = "40 23 * * *" ]; then
+            MINS=220
+            SEG="seg2_main"
+          else
+            MINS=165
+            SEG="seg3_late"
+          fi
+          echo "Running segment=$SEG for $MINS minutes..."
+          python record_nhl.py --minutes "$MINS" --segment "$SEG"
+
+      - name: Upload recorded CSVs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-l2-data-${{ github.run_id }}
+          path: output/*.csv
+          retention-days: 14
