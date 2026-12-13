@@ -4,19 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       duration_minutes:
-        description: '手动试跑时长（分钟）'
-        required: true
-        default: '1'
-  schedule:
-    # 第一段：SGT 05:40 - 10:20 (UTC 21:40，跑 280 分钟，与第二段重叠 25 分钟)
-    - cron: '40 21 * * *'
-    # 第二段：SGT 09:55 - 14:15 (UTC 01:55，跑 260 分钟)
-    - cron: '55 1 * * *'
+        description: "Recording duration in minutes"
+        required: false
+        default: "280"
+        type: string
 
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 355
 
     steps:
       - name: Checkout repository
@@ -32,16 +28,8 @@ jobs:
 
       - name: Run NBA L2 recorder
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            MINS="${{ github.event.inputs.duration_minutes }}"
-            SEG="manual_test"
-          elif [ "${{ github.event.schedule }}" = "40 21 * * *" ]; then
-            MINS=280
-            SEG="nba_seg1_early"
-          else
-            MINS=260
-            SEG="nba_seg2_late"
-          fi
+          MINS="${{ github.event.inputs.duration_minutes || '280' }}"
+          SEG="auto"
           echo "Running segment=$SEG for $MINS minutes..."
           python record_nba.py --minutes "$MINS" --segment "$SEG"
 
