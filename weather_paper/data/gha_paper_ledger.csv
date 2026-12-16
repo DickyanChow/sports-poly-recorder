@@ -1,0 +1,7 @@
+﻿trade_id,created_utc,city,station_id,target_date,horizon,bucket_label,lo,hi,unit,side,p_raw,p_cal,best_ask,fill_price,fee_rate,net_edge,stake_usd,fee_usd,total_cost_usd,shares,status,settled_utc,settle_source,actual_high_u,actual_high_int,payout_usd,net_pnl_usd
+G-12161615-6AFF,2026-12-16 16:15,Shanghai,ZSPD,2026-12-18,后天(48h+),9°C,9,9,C,BUY NO,76.8,94.3,65.0,66.0,0.1,26.1,24.18,0.82,25.0,36.63,OPEN,,,,,,
+G-12161615-E08F,2026-12-16 16:15,Guangzhou,ZGGG,2026-12-17,今日/明日,12°C,12,12,C,BUY NO,86.6,98.8,78.0,79.0,0.1,18.1,24.49,0.51,25.0,30.99,OPEN,,,,,,
+G-12161615-EAEC,2026-12-16 16:15,Guangzhou,ZGGG,2026-12-17,今日/明日,13°C,13,13,C,BUY NO,74.4,86.6,68.0,69.0,0.1,15.4,4.85,0.15,5.0,7.03,OPEN,,,,,,
+G-12161615-1BB2,2026-12-16 16:15,Guangzhou,ZGGG,2026-12-18,后天(48h+),15°C,15,15,C,BUY NO,92.7,98.8,86.0,87.0,0.1,10.6,24.68,0.32,25.0,28.37,OPEN,,,,,,
+G-12161615-C2D9,2026-12-16 16:15,Shanghai,ZSPD,2026-12-17,今日/明日,6°C,6,6,C,BUY NO,41.5,85.4,75.0,76.0,0.1,7.5,24.41,0.59,25.0,32.12,OPEN,,,,,,
+G-12161615-997B,2026-12-16 16:15,Beijing,ZBAA,2026-12-17,今日/明日,5°C,5,5,C,BUY NO,100.0,99.9,92.0,93.0,0.1,6.3,24.83,0.17,25.0,26.69,OPEN,,,,,,
