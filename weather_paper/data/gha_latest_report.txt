@@ -1,15 +1,22 @@
 ==============================================================================================================
-🤖 GitHub Actions V2（实盘口径对齐版）模拟战报 | UTC 2026-12-16 16:15 | PAPER_ONLY = True
+🤖 GitHub Actions V2（实盘口径对齐版）模拟战报 | UTC 2026-12-17 07:33 | PAPER_ONLY = True
 ==============================================================================================================
 💰 初始本金: $500.00 | 当前净值: $500.00 (已实现净盈亏: $+0.00)
-📂 在途持仓: $130.00 (6 笔 OPEN) | 可用余额: $370.00 | 胜率: 暂无已结算单
-🆕 本次新开仓: 6 笔 | ⚖️ 本次新结算: 0 笔
+📂 在途持仓: $245.00 (13 笔 OPEN) | 可用余额: $255.00 | 胜率: 暂无已结算单
+🆕 本次新开仓: 7 笔 | ⚖️ 本次新结算: 0 笔
 
 当前在途 OPEN 持仓：
-       trade_id      city station_id target_date   side bucket_label p_cal fill_price fee_rate net_edge total_cost_usd
-G-12161615-6AFF  Shanghai       ZSPD  2026-12-18 BUY NO          9°C  94.3       66.0      0.1     26.1           25.0
-G-12161615-E08F Guangzhou       ZGGG  2026-12-17 BUY NO         12°C  98.8       79.0      0.1     18.1           25.0
-G-12161615-EAEC Guangzhou       ZGGG  2026-12-17 BUY NO         13°C  86.6       69.0      0.1     15.4            5.0
-G-12161615-1BB2 Guangzhou       ZGGG  2026-12-18 BUY NO         15°C  98.8       87.0      0.1     10.6           25.0
-G-12161615-C2D9  Shanghai       ZSPD  2026-12-17 BUY NO          6°C  85.4       76.0      0.1      7.5           25.0
-G-12161615-997B   Beijing       ZBAA  2026-12-17 BUY NO          5°C  99.9       93.0      0.1      6.3           25.0
+       trade_id      city station_id target_date    side bucket_label  p_cal  fill_price  fee_rate  net_edge  total_cost_usd
+G-12161615-6AFF  Shanghai       ZSPD  2026-12-18  BUY NO          9°C   94.3        66.0       0.1      26.1           25.00
+G-12161615-E08F Guangzhou       ZGGG  2026-12-17  BUY NO         12°C   98.8        79.0       0.1      18.1           25.00
+G-12161615-EAEC Guangzhou       ZGGG  2026-12-17  BUY NO         13°C   86.6        69.0       0.1      15.4            5.00
+G-12161615-1BB2 Guangzhou       ZGGG  2026-12-18  BUY NO         15°C   98.8        87.0       0.1      10.6           25.00
+G-12161615-C2D9  Shanghai       ZSPD  2026-12-17  BUY NO          6°C   85.4        76.0       0.1       7.5           25.00
+G-12161615-997B   Beijing       ZBAA  2026-12-17  BUY NO          5°C   99.9        93.0       0.1       6.3           25.00
+G-12170733-6312 Singapore       WSSS  2026-12-19  BUY NO         32°C   96.3        77.0       0.1      17.6           25.00
+G-12170733-20C1 Guangzhou       ZGGG  2026-12-18  BUY NO         14°C  100.0        84.0       0.1      14.7            5.00
+G-12170733-1866 Singapore       WSSS  2026-12-18  BUY NO         33°C  100.0        86.0       0.1      12.8           25.00
+G-12170733-D781    Taipei       RCSS  2026-12-18  BUY NO         29°C   96.3        82.2       0.1      12.7           25.00
+G-12170733-F3CA   Beijing       ZBAA  2026-12-18 BUY YES          0°C   45.1        33.0       0.1       9.9           19.12
+G-12170733-DAD3   Beijing       ZBAA  2026-12-18  BUY NO          2°C   97.6        88.0       0.1       8.5           10.88
+G-12170733-93D3    Taipei       RCSS  2026-12-18  BUY NO         28°C   80.5        72.0       0.1       6.5            5.00

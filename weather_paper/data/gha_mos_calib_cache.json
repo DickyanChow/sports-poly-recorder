@@ -1,74 +1,74 @@
 {
-  "calib_date": "2026-12-16",
+  "calib_date": "2026-12-17",
   "stations": {
     "HKO": {
       "city": "Hong Kong",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": -0.158,
-      "std": 1.08,
-      "mae_raw": 0.9,
-      "mae_cal": 0.888,
-      "n": 16
+      "bias": -0.083,
+      "std": 1.1,
+      "mae_raw": 0.913,
+      "mae_cal": 0.908,
+      "n": 15
     },
     "ZGGG": {
       "city": "Guangzhou",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.986,
+      "bias": 0.978,
       "std": 1.364,
-      "mae_raw": 1.403,
-      "mae_cal": 1.018,
+      "mae_raw": 1.39,
+      "mae_cal": 1.005,
       "n": 30
     },
     "ZGSZ": {
       "city": "Shenzhen",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": -0.602,
-      "std": 1.045,
-      "mae_raw": 0.97,
-      "mae_cal": 0.877,
+      "bias": -0.588,
+      "std": 1.062,
+      "mae_raw": 0.987,
+      "mae_cal": 0.901,
       "n": 30
     },
     "ZSPD": {
       "city": "Shanghai",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.569,
-      "std": 0.725,
-      "mae_raw": 0.71,
-      "mae_cal": 0.643,
+      "bias": 0.565,
+      "std": 0.731,
+      "mae_raw": 0.717,
+      "mae_cal": 0.65,
       "n": 30
     },
-    "RJTT": {
-      "city": "Tokyo",
+    "NZWN": {
+      "city": "Wellington",
       "unit": "C",
-      "utc_offset": 32400,
-      "bias": 0.815,
-      "std": 0.805,
-      "mae_raw": 0.957,
-      "mae_cal": 0.618,
+      "utc_offset": 46800,
+      "bias": 0.95,
+      "std": 1.002,
+      "mae_raw": 1.117,
+      "mae_cal": 0.797,
       "n": 30
     },
     "WSSS": {
       "city": "Singapore",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.644,
-      "std": 0.99,
-      "mae_raw": 0.923,
-      "mae_cal": 0.803,
+      "bias": 0.49,
+      "std": 0.994,
+      "mae_raw": 0.897,
+      "mae_cal": 0.81,
       "n": 30
     },
     "ZBAA": {
       "city": "Beijing",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 1.206,
-      "std": 0.682,
-      "mae_raw": 1.223,
-      "mae_cal": 0.59,
+      "bias": 1.192,
+      "std": 0.65,
+      "mae_raw": 1.2,
+      "mae_cal": 0.567,
       "n": 30
     },
     "RCSS": {
@@ -76,19 +76,9 @@
       "unit": "C",
       "utc_offset": 28800,
       "bias": 1.11,
-      "std": 0.906,
-      "mae_raw": 1.19,
-      "mae_cal": 0.744,
-      "n": 30
-    },
-    "RKSI": {
-      "city": "Seoul",
-      "unit": "C",
-      "utc_offset": 32400,
-      "bias": 0.26,
-      "std": 1.45,
-      "mae_raw": 1.123,
-      "mae_cal": 1.086,
+      "std": 0.925,
+      "mae_raw": 1.2,
+      "mae_cal": 0.754,
       "n": 30
     }
   }
