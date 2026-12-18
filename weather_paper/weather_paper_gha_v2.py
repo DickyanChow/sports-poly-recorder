@@ -1,38 +1,31 @@
-#!/usr/bin/env python3
-"""
-Polymarket APAC Weather Paper Trader V2 (GitHub Actions Unattended Edition)
-Upgrades over Colab V1 Baseline:
-  1. Hong Kong aligns to Hong Kong Observatory (HKO Tsim Sha Tsui 22.3019, 114.1742) instead of VHHH Airport.
-  2. Strict Routine-Only METAR filtering (excludes SPECI reports) + tenth-degree T-group parsing + Half-Up rounding.
-  3. Live CLOB /fee-rate/{token_id} dynamic taker fee lookup (exact bps -> feeRate).
-  4. Deterministic twice-daily execution via GitHub Actions (09:30 & 21:30 CST) with auto git commit.
-"""
-import os, json, re, time, io, uuid, math
+import os, json, re, time, io, uuid
 from datetime import datetime, timezone, timedelta
 import requests
 import numpy as np
 import pandas as pd
 
 # ==========================================
-# 0. 安全锁与路径配置
+# 0. 安全锁与路径配置（GitHub Actions V2）
 # ==========================================
 PAPER_ONLY = True
 assert PAPER_ONLY is True, "安全锁已触发：当前仅允许纸面模拟交易（PAPER_ONLY = True）！"
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data")
 os.makedirs(DATA_DIR, exist_ok=True)
-CALIB_CACHE_PATH = os.path.join(DATA_DIR, "gha_mos_calib_cache.json")
+
+CALIB_CACHE_PATH = os.path.join(DATA_DIR, "gha_calib_cache.json")
 LEDGER_PATH = os.path.join(DATA_DIR, "gha_paper_ledger.csv")
 REPORT_PATH = os.path.join(DATA_DIR, "gha_latest_report.txt")
 
-# 资金与风控参数（与 Colab V1 保持一致，确保 A/B 对比公平）
+# 资金与风控参数（与 Colab V1 保持一致）
 INITIAL_BANKROLL = 500.0
 KELLY_FRACTION = 0.25
 MAX_SINGLE_STAKE = 25.0
 MIN_SINGLE_STAKE = 5.0
 MAX_CITY_DAY_EXPOSURE = 30.0
 
-# 筛选与执行参数
+# 筛选与执行参数（V2 实盘口径：HKO + 剔除 SPECI + 动态费率）
 CALIB_DAYS = 30
 MIN_STATION_BIAS_C = 0.45
 MAX_DAYS_AHEAD = 2
@@ -40,45 +33,28 @@ MIN_ASK_USD = 30.0
 MIN_EDGE_NEAR = 0.06
 MIN_EDGE_FAR = 0.10
 SLIPPAGE_BUF = 0.01
-DEFAULT_FEE_RATE = 0.01
+FALLBACK_TAKER_FEE_RATE = 0.06  # CLOB 接口不可用时的保守兜底费率
 
 HEADERS_WEB = {"User-Agent": "PolymarketWeatherGHA/2.0 (paper-ab-test)"}
 
-# 亚太专注池（香港改用 HKO 尖沙咀天文台官方坐标与数据源）
 APAC_STATIONS = {
-    "HKO":  {"city": "Hong Kong",  "source": "HKO", "iem": "HKO",  "lat": 22.3019, "lon": 114.1742, "unit": "C"},
-    "ZGGG": {"city": "Guangzhou",  "source": "IEM", "iem": "ZGGG", "lat": 23.3924, "lon": 113.2988, "unit": "C"},
-    "ZGSZ": {"city": "Shenzhen",   "source": "IEM", "iem": "ZGSZ", "lat": 22.6393, "lon": 113.8107, "unit": "C"},
-    "ZSPD": {"city": "Shanghai",   "source": "IEM", "iem": "ZSPD", "lat": 31.1443, "lon": 121.8083, "unit": "C"},
-    "RJTT": {"city": "Tokyo",      "source": "IEM", "iem": "RJTT", "lat": 35.5494, "lon": 139.7798, "unit": "C"},
-    "NZWN": {"city": "Wellington", "source": "IEM", "iem": "NZWN", "lat": -41.3272,"lon": 174.8052, "unit": "C"},
-    "WSSS": {"city": "Singapore",  "source": "IEM", "iem": "WSSS", "lat": 1.3644,  "lon": 103.9915, "unit": "C"},
-    "ZBAA": {"city": "Beijing",    "source": "IEM", "iem": "ZBAA", "lat": 40.0799, "lon": 116.6031, "unit": "C"},
-    "RCSS": {"city": "Taipei",     "source": "IEM", "iem": "RCSS", "lat": 25.0694, "lon": 121.5517, "unit": "C"},
-    "RKSI": {"city": "Seoul",      "source": "IEM", "iem": "RKSI", "lat": 37.4602, "lon": 126.4407, "unit": "C"},
+    "VHHH": {"city": "Hong Kong",  "iem": "VHHH", "lat": 22.3080, "lon": 113.9185, "unit": "C", "utc_offset": 8 * 3600},
+    "ZGGG": {"city": "Guangzhou",  "iem": "ZGGG", "lat": 23.3924, "lon": 113.2988, "unit": "C", "utc_offset": 8 * 3600},
+    "ZGSZ": {"city": "Shenzhen",   "iem": "ZGSZ", "lat": 22.6393, "lon": 113.8107, "unit": "C", "utc_offset": 8 * 3600},
+    "ZSPD": {"city": "Shanghai",   "iem": "ZSPD", "lat": 31.1443, "lon": 121.8083, "unit": "C", "utc_offset": 8 * 3600},
+    "RJTT": {"city": "Tokyo",      "iem": "RJTT", "lat": 35.5494, "lon": 139.7798, "unit": "C", "utc_offset": 9 * 3600},
+    "NZWN": {"city": "Wellington", "iem": "NZWN", "lat": -41.3272,"lon": 174.8052, "unit": "C", "utc_offset": 13 * 3600},
+    "WSSS": {"city": "Singapore",  "iem": "WSSS", "lat": 1.3644,  "lon": 103.9915, "unit": "C", "utc_offset": 8 * 3600},
+    "ZBAA": {"city": "Beijing",    "iem": "ZBAA", "lat": 40.0799, "lon": 116.6031, "unit": "C", "utc_offset": 8 * 3600},
+    "RCSS": {"city": "Taipei",     "iem": "RCSS", "lat": 25.0694, "lon": 121.5517, "unit": "C", "utc_offset": 8 * 3600},
+    "RKSI": {"city": "Seoul",      "iem": "RKSI", "lat": 37.4602, "lon": 126.4407, "unit": "C", "utc_offset": 9 * 3600},
 }
 
 CITY_STATION_FALLBACK = {v["city"].lower(): k for k, v in APAC_STATIONS.items()}
 CITY_STATION_FALLBACK["seoul (incheon)"] = "RKSI"
 
-def round_half_up(val):
-    """Polymarket 官方规则：Half-up 进位（例如 16.5 -> 17, -8.5 -> -8）"""
-    return int(math.floor(float(val) + 0.5))
-
-def round_half_up_vec(arr):
-    return np.floor(np.asarray(arr, dtype=float) + 0.5).astype(int)
-
 def to_unit(val_c, unit):
-    return (val_c * 9.0 / 5.0 + 32.0) if unit == "F" else val_c
-
-def parse_metar_temp_c(raw_ob, fallback_temp):
-    """优先提取 METAR 报文中的十分位温度备注 T01390133 -> 13.9°C，否则回退整度"""
-    if raw_ob:
-        m = re.search(r"\bT([01])(\d{3})([01])(\d{3})\b", str(raw_ob))
-        if m:
-            sign = -1.0 if m.group(1) == "1" else 1.0
-            return sign * (int(m.group(2)) / 10.0)
-    return float(fallback_temp) if fallback_temp is not None else None
+    return (val_c * 9.0 / 5.0 + 32.0) if str(unit).upper() == "F" else val_c
 
 def fetch_with_retry(url, params=None, headers=None, timeout=25, retries=3, base_sleep=0.8):
     for attempt in range(retries):
@@ -91,47 +67,58 @@ def fetch_with_retry(url, params=None, headers=None, timeout=25, retries=3, base
         time.sleep(base_sleep * (2 ** attempt))
     return None
 
-def fetch_hko_daily_max_map():
-    """拉取香港天文台 (HKO) 官方日最高温归档 (CLMMAXT) 与昨日天气页"""
-    hko_map = {}
-    r_csv = fetch_with_retry(
+def fetch_hko_daily_max(year, month=None, station="HKA"):
+    """读取香港天文台开放数据（CLMMAXT，默认赤鱲角机场 HKA 对齐 VHHH），返回 {YYYY-MM-DD: max_temp_c}"""
+    params = {"dataType": "CLMMAXT", "rformat": "json", "station": station, "year": str(year)}
+    if month is not None:
+        params["month"] = str(int(month))
+    r = fetch_with_retry(
         "https://data.weather.gov.hk/weatherAPI/opendata/opendata.php",
-        params={"dataType": "CLMMAXT", "rformat": "csv", "station": "HKO"},
-        headers=HEADERS_WEB, timeout=20, retries=2,
+        params=params, headers=HEADERS_WEB, timeout=20, retries=2, base_sleep=0.6,
     )
-    if r_csv:
-        for line in r_csv.text.splitlines():
-            parts = [p.strip() for p in line.split(",")]
-            if len(parts) >= 4 and parts[0].isdigit() and parts[1].isdigit() and parts[2].isdigit():
+    out = {}
+    if not r:
+        return out
+    try:
+        data = r.json().get("data", [])
+        for row in data:
+            if len(row) >= 4:
+                y, m, d, val = row[0], row[1], row[2], row[3]
                 try:
-                    d_str = f"{int(parts[0]):04d}-{int(parts[1]):02d}-{int(parts[2]):02d}"
-                    val = float(parts[3])
-                    hko_map[d_str] = val
+                    out[f"{int(y):04d}-{int(m):02d}-{int(d):02d}"] = float(val)
                 except Exception:
                     continue
+    except Exception:
+        pass
+    return out
 
-    r_yes = fetch_with_retry(
-        "https://www.hko.gov.hk/en/wxinfo/pastwx/ryes.htm",
-        headers=HEADERS_WEB, timeout=20, retries=2,
+def fetch_clob_fee_rate(token_id, cache_dict):
+    """实时拉取 Polymarket CLOB 动态吃单费率，返回小数费率"""
+    if token_id in cache_dict:
+        return cache_dict[token_id]
+    rate = FALLBACK_TAKER_FEE_RATE
+    r = fetch_with_retry(
+        "https://clob.polymarket.com/fee-rate",
+        params={"token_id": token_id}, headers=HEADERS_WEB, timeout=15, retries=2, base_sleep=0.4,
     )
-    if r_yes:
-        txt = re.sub(r"<[^>]+>", " ", r_yes.text)
-        m_dt = re.search(r"Yesterday's\s*\((\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\)", txt)
-        m_mx = re.search(r"Maximum\s+Air\s+Temperature\s+(-?\d+(?:\.\d+)?)\s*C", txt, re.I)
-        if m_dt and m_mx:
-            try:
-                dt_obj = datetime.strptime(f"{m_dt.group(1)} {m_dt.group(2)} {m_dt.group(3)}", "%d %B %Y")
-                hko_map[dt_obj.strftime("%Y-%m-%d")] = float(m_mx.group(1))
-            except Exception:
-                pass
-    return hko_map
+    if r:
+        try:
+            jd = r.json()
+            raw_v = jd.get("base_fee", jd.get("fee_rate_bps", jd.get("feeRateBps", None)))
+            if raw_v is not None:
+                fv = float(raw_v)
+                rate = (fv / 10000.0) if fv > 1.0 else fv
+        except Exception:
+            pass
+    cache_dict[token_id] = rate
+    return rate
 
 # ==========================================
-# 1. 加载或更新 30 天 MAD 校准库（Routine-Only + HKO 官方对齐）
+# 1. 加载或更新 30 天 MAD 校准库（V2：HKO + 剔除 SPECI）
 # ==========================================
 now_utc = datetime.now(timezone.utc)
 today_str = now_utc.strftime("%Y-%m-%d")
-print(f"🧪 [1/5] 检查 V2 校准库（HKO 官方源 + 剔除 SPECI 例行报模式 | 基准: {today_str} UTC）...", flush=True)
+print(f"🤖 [1/5] 检查 V2 校准库（基准日期: {today_str} UTC）...", flush=True)
 
 calib_params = {}
 need_recalib = True
@@ -146,12 +133,15 @@ if os.path.exists(CALIB_CACHE_PATH):
     except Exception:
         pass
 
-hko_daily_cache = fetch_hko_daily_max_map()
-
 if need_recalib:
     end_cal_date = (now_utc - timedelta(days=2)).date()
     start_cal_date = end_cal_date - timedelta(days=CALIB_DAYS - 1)
     s_str, e_str = start_cal_date.strftime("%Y-%m-%d"), end_cal_date.strftime("%Y-%m-%d")
+
+    hko_cache_daily = {}
+    ym_set = {(start_cal_date.year, start_cal_date.month), (end_cal_date.year, end_cal_date.month)}
+    for yr, mo in sorted(ym_set):
+        hko_cache_daily.update(fetch_hko_daily_max(yr, mo, station="HKA"))
 
     for st_id, info in APAC_STATIONS.items():
         unit = info["unit"]
@@ -167,7 +157,7 @@ if need_recalib:
         if not r_hf:
             continue
         jd = r_hf.json()
-        utc_offset = int(jd.get("utc_offset_seconds", 0))
+        utc_offset = int(jd.get("utc_offset_seconds", info["utc_offset"]))
         times = jd.get("hourly", {}).get("time", [])
         temps = jd.get("hourly", {}).get("temperature_2m", [])
         by_d = {}
@@ -177,27 +167,24 @@ if need_recalib:
         fcst_daily = {d_k: max(vals) for d_k, vals in by_d.items() if len(vals) >= 18}
 
         obs_daily = {}
-        if info["source"] == "HKO":
-            for d_k, val_c in hko_daily_cache.items():
+        if st_id == "VHHH" and hko_cache_daily:
+            for d_k, v_c in hko_cache_daily.items():
                 if s_str <= d_k <= e_str:
-                    obs_daily[d_k] = to_unit(val_c, unit)
-            iem_code = "VHHH" if len(obs_daily) < 12 else None
-        else:
-            iem_code = info["iem"]
+                    obs_daily[d_k] = to_unit(v_c, unit)
 
-        if iem_code:
+        if len(obs_daily) < 12:
             d1_q = start_cal_date - timedelta(days=1)
             d2_q = end_cal_date + timedelta(days=2)
-            # report_type=3: 严格仅拉取 Routine METAR，剔除 SPECI 特选报
             r_iem = fetch_with_retry(
                 "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
                 params={
-                    "station": iem_code, "data": "tmpc",
+                    "station": info["iem"], "data": "tmpc",
                     "year1": d1_q.year, "month1": d1_q.month, "day1": d1_q.day,
                     "year2": d2_q.year, "month2": d2_q.month, "day2": d2_q.day,
                     "tz": "Etc/UTC", "format": "onlycomma",
+                    "report_type": "3",  # 仅 Routine METAR，剔除 SPECI
                     "latlon": "no", "elev": "no", "missing": "M", "trace": "T",
-                    "direct": "no", "report_type": "3",
+                    "direct": "no",
                 },
                 headers=HEADERS_WEB, timeout=25, retries=3, base_sleep=0.9,
             )
@@ -212,8 +199,6 @@ if need_recalib:
                     df_obs["loc_hour"] = dt_loc.dt.hour
                     df_obs["temp_u"] = to_unit(df_obs["tmpc"], unit)
                     for d_k, grp in df_obs.groupby("loc_date"):
-                        if d_k in obs_daily:
-                            continue
                         daytime_cnt = int(((grp["loc_hour"] >= 11) & (grp["loc_hour"] <= 17)).sum())
                         if s_str <= d_k <= e_str and len(grp) >= 6 and daytime_cnt >= 2:
                             obs_daily[d_k] = float(grp["temp_u"].max())
@@ -230,13 +215,9 @@ if need_recalib:
             raw_std = float(np.std(errs, ddof=1))
             mad_std = float(1.4826 * np.median(np.abs(errs - med_err)))
             robust_std = float(max(0.65, min(raw_std, mad_std * 1.15 if mad_std > 0 else raw_std)))
-            mae_raw = float(np.mean(np.abs(errs)))
-            mae_cal = float(np.mean(np.abs(errs - bias_est)))
-
             calib_params[st_id] = {
                 "city": info["city"], "unit": unit, "utc_offset": utc_offset,
                 "bias": round(bias_est, 3), "std": round(robust_std, 3),
-                "mae_raw": round(mae_raw, 3), "mae_cal": round(mae_cal, 3),
                 "n": len(common_dates),
             }
             print(f"    • {st_id:4s} ({info['city']:10s}): {len(common_dates)}天 | 冷偏差 {bias_est:+.2f}°C | MADσ {robust_std:.2f}°C", flush=True)
@@ -250,7 +231,7 @@ eligible_stations = {st for st, p in calib_params.items() if p["bias"] >= MIN_ST
 print(f"  🎯 V2 通过冷偏差门槛 (≥+{MIN_STATION_BIAS_C}°C) 站点: {sorted(eligible_stations)}\n", flush=True)
 
 # ==========================================
-# 2. 加载 GHA 独立模拟账本并执行官方口径自动结算
+# 2. 加载 V2 账本（强制修复文本列 dtype）并自动结算
 # ==========================================
 LEDGER_COLS = [
     "trade_id", "created_utc", "city", "station_id", "target_date", "horizon",
@@ -259,45 +240,66 @@ LEDGER_COLS = [
     "total_cost_usd", "shares", "status", "settled_utc", "settle_source",
     "actual_high_u", "actual_high_int", "payout_usd", "net_pnl_usd",
 ]
+TEXT_COLS = [
+    "trade_id", "created_utc", "city", "station_id", "target_date",
+    "horizon", "bucket_label", "unit", "side", "status",
+    "settled_utc", "settle_source",
+]
 
 if os.path.exists(LEDGER_PATH):
     ledger_df = pd.read_csv(LEDGER_PATH)
     for col in LEDGER_COLS:
         if col not in ledger_df.columns:
-            ledger_df[col] = np.nan
-    ledger_df = ledger_df[LEDGER_COLS]
+            ledger_df[col] = "" if col in TEXT_COLS else np.nan
 else:
     ledger_df = pd.DataFrame(columns=LEDGER_COLS)
 
-print("⚖️ [2/5] 检查并自动结算已到期的 V2 模拟持仓（HKO 官方 / Routine-Only METAR）...", flush=True)
+# 核心修复：强制锁定所有文本列为 object 类型，避免新版 pandas 写入 settled_utc 报 TypeError
+for _col in TEXT_COLS:
+    if _col in ledger_df.columns:
+        ledger_df[_col] = ledger_df[_col].astype("object")
+
+# 兜底补齐可能缺失的 station_id
+for _idx, _row in ledger_df.iterrows():
+    _st = str(_row.get("station_id", "")).strip()
+    if not _st or _st.lower() == "nan":
+        _c_low = str(_row.get("city", "")).strip().lower()
+        for _k, _v in CITY_STATION_FALLBACK.items():
+            if _k in _c_low:
+                ledger_df.at[_idx, "station_id"] = _v
+                break
+
+print("⚖️ [2/5] 检查并自动结算已到期的 V2 模拟持仓...", flush=True)
 newly_settled_rows = []
 open_mask = ledger_df["status"] == "OPEN"
 
 if open_mask.any():
-    metar_codes = sorted({("VHHH" if s == "HKO" else s) for s in ledger_df.loc[open_mask, "station_id"].unique()})
-    recent_routine_metar = {}
-    rm = fetch_with_retry(
-        "https://aviationweather.gov/api/data/metar",
-        params={"ids": ",".join(metar_codes), "format": "json", "hours": 48},
-        headers=HEADERS_WEB, timeout=20, retries=2,
-    )
-    if rm:
-        for ob in rm.json():
-            ic = str(ob.get("icaoId", "")).upper()
-            raw_ob = str(ob.get("rawOb", "")).strip().upper()
-            if raw_ob.startswith("SPECI") or str(ob.get("metarType", "")).upper() == "SPECI":
-                continue
-            tc = parse_metar_temp_c(raw_ob, ob.get("temp"))
-            if ic and tc is not None and ob.get("obsTime") is not None:
-                recent_routine_metar.setdefault(ic, []).append((int(ob["obsTime"]), tc))
+    metar_codes = sorted({str(s).upper() for s in ledger_df.loc[open_mask, "station_id"].dropna().unique() if str(s).lower() != "nan"})
+    recent_metar = {}
+    if metar_codes:
+        rm = fetch_with_retry(
+            "https://aviationweather.gov/api/data/metar",
+            params={"ids": ",".join(metar_codes), "format": "json", "hours": 48},
+            headers=HEADERS_WEB, timeout=20, retries=2,
+        )
+        if rm:
+            for ob in rm.json():
+                raw_ob = str(ob.get("rawOb", "")).strip().upper()
+                if raw_ob.startswith("SPECI"):
+                    continue  # V2 严格剔除 SPECI 特报
+                ic = str(ob.get("icaoId", "")).upper()
+                tc = ob.get("temp")
+                if ic and tc is not None and ob.get("obsTime") is not None:
+                    recent_metar.setdefault(ic, []).append((int(ob["obsTime"]), float(tc)))
 
+    hko_settle_cache = {}
     now_ep = int(time.time())
     for idx in ledger_df[open_mask].index:
         row = ledger_df.loc[idx]
-        st_id = str(row["station_id"])
+        st_id = str(row["station_id"]).upper()
         tdate = str(row["target_date"])
-        unit = str(row["unit"])
-        offset_sec = int(calib_params.get(st_id, {}).get("utc_offset", 8 * 3600))
+        unit = str(row.get("unit", "C"))
+        offset_sec = int(calib_params.get(st_id, {}).get("utc_offset", APAC_STATIONS.get(st_id, {}).get("utc_offset", 8 * 3600)))
         local_now = datetime.fromtimestamp(now_ep + offset_sec, tz=timezone.utc)
         target_dt = datetime.strptime(tdate, "%Y-%m-%d").date()
 
@@ -307,27 +309,37 @@ if open_mask.any():
         act_max = None
         settle_src = ""
 
-        if st_id == "HKO" and tdate in hko_daily_cache:
-            act_max = to_unit(float(hko_daily_cache[tdate]), unit)
-            settle_src = "HKO_OFFICIAL"
-        else:
-            query_ic = "VHHH" if st_id == "HKO" else st_id
+        # 香港优先采用 HKO 天文台开放数据
+        if st_id == "VHHH":
+            ym_key = (target_dt.year, target_dt.month)
+            if ym_key not in hko_settle_cache:
+                hko_settle_cache[ym_key] = fetch_hko_daily_max(target_dt.year, target_dt.month, station="HKA")
+            if tdate in hko_settle_cache[ym_key]:
+                act_max = to_unit(hko_settle_cache[ym_key][tdate], unit)
+                settle_src = "HKO_HKA"
+
+        # 其余站点或 HKO 尚未发布时，使用剔除 SPECI 的 Routine METAR
+        if act_max is None:
             obs_vals_u = [
-                to_unit(tc, unit) for ts_ep, tc in recent_routine_metar.get(query_ic, [])
+                to_unit(tc, unit) for ts_ep, tc in recent_metar.get(st_id, [])
                 if datetime.fromtimestamp(ts_ep + offset_sec, tz=timezone.utc).strftime("%Y-%m-%d") == tdate
             ]
-            if len(obs_vals_u) < 6:
+            if len(obs_vals_u) >= 6:
+                act_max = float(max(obs_vals_u))
+                settle_src = "METAR_ROUTINE"
+            else:
                 d_q1 = target_dt - timedelta(days=1)
                 d_q2 = target_dt + timedelta(days=2)
                 r_iem_s = fetch_with_retry(
                     "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
                     params={
-                        "station": query_ic, "data": "tmpc",
+                        "station": st_id, "data": "tmpc",
                         "year1": d_q1.year, "month1": d_q1.month, "day1": d_q1.day,
                         "year2": d_q2.year, "month2": d_q2.month, "day2": d_q2.day,
                         "tz": "Etc/UTC", "format": "onlycomma",
+                        "report_type": "3",  # 仅 Routine METAR，剔除 SPECI
                         "latlon": "no", "elev": "no", "missing": "M", "trace": "T",
-                        "direct": "no", "report_type": "3",
+                        "direct": "no",
                     },
                     headers=HEADERS_WEB, timeout=25, retries=2,
                 )
@@ -339,13 +351,11 @@ if open_mask.any():
                         dt_l = pd.to_datetime(df_s["valid"], utc=True, errors="coerce") + pd.to_timedelta(offset_sec, unit="s")
                         sub_s = df_s[dt_l.dt.strftime("%Y-%m-%d") == tdate]
                         if len(sub_s) >= 6:
-                            obs_vals_u = [to_unit(float(x), unit) for x in sub_s["tmpc"]]
-            if len(obs_vals_u) >= 6:
-                act_max = float(max(obs_vals_u))
-                settle_src = "VHHH_FALLBACK_ROUTINE" if st_id == "HKO" else "ROUTINE_METAR"
+                            act_max = float(max(to_unit(float(x), unit) for x in sub_s["tmpc"]))
+                            settle_src = "IEM_ROUTINE"
 
         if act_max is not None:
-            act_int = round_half_up(act_max)
+            act_int = int(np.rint(act_max))
             in_bucket = (int(row["lo"]) <= act_int <= int(row["hi"]))
             won = in_bucket if str(row["side"]) == "BUY YES" else (not in_bucket)
             payout = float(row["shares"]) * (1.0 if won else 0.0)
@@ -363,7 +373,7 @@ if open_mask.any():
 print(f"  ✅ 本次 V2 新结算 {len(newly_settled_rows)} 笔（在途 OPEN: {(ledger_df['status'] == 'OPEN').sum()} 笔）。\n", flush=True)
 
 # ==========================================
-# 3. 扫描 Polymarket 活跃盘口、CLOB 深度与实时动态费率
+# 3. 扫描 Polymarket 活跃盘口与 CLOB 深度
 # ==========================================
 MONTH_MAP = {
     "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3,
@@ -386,9 +396,6 @@ def parse_target_date(title, slug, end_date_str):
     return str(end_date_str)[:10] if end_date_str else None
 
 def parse_station_id(text, city_name=""):
-    s = f"{text} {city_name}"
-    if re.search(r"hong\s*kong\s*observatory|hko\.gov\.hk|\bhong\s*kong\b", s, re.I):
-        return "HKO"
     if text:
         m = re.search(r"wunderground\.com/[^\s\)\"']+/([A-Z]{4})\b", str(text))
         if m: return m.group(1).upper()
@@ -435,7 +442,7 @@ def safe_json_list(val):
         except Exception: return []
     return []
 
-print("🔎 [3/5] 正在扫描 Polymarket 活跃盘口、CLOB 深度与实时动态吃单费率...", flush=True)
+print("🔎 [3/5] 正在扫描 Polymarket 活跃盘口与 CLOB 深度...", flush=True)
 events = []
 for offset in range(0, 300, 100):
     r = fetch_with_retry(
@@ -496,54 +503,40 @@ needed_toks = list({t for ev in parsed_events for b in ev["buckets"] for t in (b
 book_map = {}
 for i in range(0, len(needed_toks), 50):
     chunk = [{"token_id": tid} for tid in needed_toks[i : i + 50]]
-    rb = requests.post("https://clob.polymarket.com/books", json=chunk, timeout=20)
-    if rb.status_code == 200:
-        for item in rb.json():
-            aid = str(item.get("asset_id", ""))
-            asks = [(float(x["price"]), float(x["size"])) for x in item.get("asks", []) if float(x["size"]) > 0]
-            if asks:
-                best_ask = min(p for p, _ in asks)
-                ask_usd = sum(p * s for p, s in asks if abs(p - best_ask) < 1e-6)
-                book_map[aid] = {"ask": best_ask, "ask_usd": ask_usd}
-
-fee_rate_cache = {}
-def get_live_fee_rate(token_id):
-    if token_id in fee_rate_cache:
-        return fee_rate_cache[token_id]
     try:
-        rf = requests.get(f"https://clob.polymarket.com/fee-rate/{token_id}", timeout=8)
-        if rf.status_code == 200:
-            bps = int(rf.json().get("base_fee", 100))
-            rate = max(0.0, bps / 10000.0)
-            fee_rate_cache[token_id] = rate
-            return rate
+        rb = requests.post("https://clob.polymarket.com/books", json=chunk, timeout=20)
+        if rb.status_code == 200:
+            for item in rb.json():
+                aid = str(item.get("asset_id", ""))
+                asks = [(float(x["price"]), float(x["size"])) for x in item.get("asks", []) if float(x["size"]) > 0]
+                if asks:
+                    best_ask = min(p for p, _ in asks)
+                    ask_usd = sum(p * s for p, s in asks if abs(p - best_ask) < 1e-6)
+                    book_map[aid] = {"ask": best_ask, "ask_usd": ask_usd}
     except Exception:
         pass
-    fee_rate_cache[token_id] = DEFAULT_FEE_RATE
-    return DEFAULT_FEE_RATE
 
 # ==========================================
-# 4. 计算 V2 校准概率并执行纸面建仓
+# 4. 计算 V2 校准概率、动态费率并执行纸面建仓
 # ==========================================
-print("🌍 [4/5] 正在计算 V2 校准概率并执行模拟建仓...", flush=True)
+print("🌍 [4/5] 正在计算 V2 校准概率（剔除SPECI + 实时CLOB费率）并执行模拟建仓...", flush=True)
 active_stations = sorted({ev["station_id"] for ev in parsed_events})
-metar_codes_live = sorted({("VHHH" if s == "HKO" else s) for s in active_stations})
 metar_live = {}
-if metar_codes_live:
+if active_stations:
     rm2 = fetch_with_retry(
         "https://aviationweather.gov/api/data/metar",
-        params={"ids": ",".join(metar_codes_live), "format": "json", "hours": 36},
+        params={"ids": ",".join(active_stations), "format": "json", "hours": 36},
         headers=HEADERS_WEB, timeout=20, retries=2,
     )
     if rm2:
         for ob in rm2.json():
-            ic = str(ob.get("icaoId", "")).upper()
             raw_ob = str(ob.get("rawOb", "")).strip().upper()
-            if raw_ob.startswith("SPECI") or str(ob.get("metarType", "")).upper() == "SPECI":
+            if raw_ob.startswith("SPECI"):
                 continue
-            tc = parse_metar_temp_c(raw_ob, ob.get("temp"))
+            ic = str(ob.get("icaoId", "")).upper()
+            tc = ob.get("temp")
             if ic and tc is not None and ob.get("obsTime") is not None:
-                metar_live.setdefault(ic, []).append((int(ob["obsTime"]), tc))
+                metar_live.setdefault(ic, []).append((int(ob["obsTime"]), float(tc)))
 
 ens_cache = {}
 for st_id in active_stations:
@@ -561,20 +554,22 @@ for st_id in active_stations:
         ens_cache[st_id] = re_resp.json()
     time.sleep(0.08)
 
-realized_pnl_total = float(ledger_df.loc[ledger_df["status"].str.startswith("SETTLED", na=False), "net_pnl_usd"].sum())
+realized_pnl_total = float(ledger_df.loc[ledger_df["status"].astype(str).str.startswith("SETTLED", na=False), "net_pnl_usd"].sum())
 open_cost_total = float(ledger_df.loc[ledger_df["status"] == "OPEN", "total_cost_usd"].sum())
 current_equity = max(50.0, INITIAL_BANKROLL + realized_pnl_total)
 available_cash = max(0.0, current_equity - open_cost_total)
 
+# 按 city（而非 station_id）去重，彻底杜绝同城不同站点代码重复下单
 existing_keys = set(
-    zip(ledger_df["target_date"].astype(str), ledger_df["station_id"].astype(str),
+    zip(ledger_df["target_date"].astype(str), ledger_df["city"].astype(str).str.lower(),
         ledger_df["bucket_label"].astype(str), ledger_df["side"].astype(str))
 )
 city_day_exposure = {}
 for _, r_ex in ledger_df[ledger_df["status"] == "OPEN"].iterrows():
-    k_cd = (str(r_ex["target_date"]), str(r_ex["station_id"]))
+    k_cd = (str(r_ex["target_date"]), str(r_ex["city"]).lower())
     city_day_exposure[k_cd] = city_day_exposure.get(k_cd, 0.0) + float(r_ex["total_cost_usd"])
 
+fee_rate_cache = {}
 rng = np.random.default_rng(42)
 z_noise = rng.standard_normal(40)
 candidates = []
@@ -587,12 +582,11 @@ for ev in parsed_events:
     bias_u, std_hist = cal["bias"], cal["std"]
 
     edata = ens_cache[st_id]
-    offset_sec = int(edata.get("utc_offset_seconds", 0))
+    offset_sec = int(edata.get("utc_offset_seconds", APAC_STATIONS[st_id]["utc_offset"]))
     local_now = datetime.fromtimestamp(now_epoch + offset_sec, tz=timezone.utc)
     local_today_str = local_now.strftime("%Y-%m-%d")
 
-    query_ic = "VHHH" if st_id == "HKO" else st_id
-    obs_vals_c = [tc for ts_ep, tc in metar_live.get(query_ic, [])
+    obs_vals_c = [tc for ts_ep, tc in metar_live.get(st_id, [])
                   if datetime.fromtimestamp(ts_ep + offset_sec, tz=timezone.utc).strftime("%Y-%m-%d") == tdate]
     obs_max_u = to_unit(max(obs_vals_c), unit) if obs_vals_c else np.nan
 
@@ -613,13 +607,13 @@ for ev in parsed_events:
 
     raw_fut_arr = np.array(raw_fut_list, dtype=float)
     raw_eff = np.maximum(raw_fut_arr, obs_max_u) if pd.notna(obs_max_u) else raw_fut_arr
-    raw_ints = round_half_up_vec(raw_eff)
+    raw_ints = np.rint(raw_eff).astype(int)
 
     ens_std = float(np.std(raw_fut_arr, ddof=1))
     extra_std = float(np.sqrt(max(0.0, std_hist ** 2 - ens_std ** 2)))
     cal_fut_samples = (raw_fut_arr[:, None] + bias_u + extra_std * z_noise[None, :]).ravel()
     cal_eff = np.maximum(cal_fut_samples, obs_max_u) if pd.notna(obs_max_u) else cal_fut_samples
-    cal_ints = round_half_up_vec(cal_eff)
+    cal_ints = np.rint(cal_eff).astype(int)
 
     is_near = (ev["days_diff"] <= 1)
     edge_thresh = MIN_EDGE_NEAR if is_near else MIN_EDGE_FAR
@@ -637,12 +631,16 @@ for ev in parsed_events:
         ]:
             if pd.isna(ask_p) or ask_p <= 0.02 or ask_p >= 0.96 or usd_d < MIN_ASK_USD:
                 continue
-            if (tdate, st_id, b["label"], side) in existing_keys:
+            if (tdate, ev["city"].lower(), b["label"], side) in existing_keys:
                 continue
 
-            fee_rate = get_live_fee_rate(tok_id)
             fill_p = min(0.99, float(ask_p) + SLIPPAGE_BUF)
-            fee_per_share = fee_rate * fill_p * (1.0 - fill_p)
+            # 先按零费率粗筛，仅对有潜力候选拉取 CLOB 动态费率，节省 API 调用
+            if (p_cal - fill_p) < edge_thresh:
+                continue
+
+            dyn_fee_rate = fetch_clob_fee_rate(tok_id, fee_rate_cache)
+            fee_per_share = dyn_fee_rate * fill_p * (1.0 - fill_p)
             eff_cost = fill_p + fee_per_share
             net_edge = p_cal - eff_cost
 
@@ -654,7 +652,7 @@ for ev in parsed_events:
                     "city": ev["city"], "station_id": st_id, "target_date": tdate, "horizon": horizon_tag,
                     "bucket_label": b["label"], "lo": b["lo"], "hi": b["hi"], "unit": unit,
                     "side": side, "p_raw": p_raw, "p_cal": p_cal,
-                    "best_ask": float(ask_p), "fill_price": fill_p, "fee_rate": fee_rate,
+                    "best_ask": float(ask_p), "fill_price": fill_p, "fee_rate": dyn_fee_rate,
                     "fee_per_share": fee_per_share, "eff_cost": eff_cost,
                     "net_edge": net_edge, "raw_stake": raw_stake, "ask_usd": usd_d,
                 })
@@ -664,7 +662,7 @@ newly_opened_rows = []
 created_ts_str = now_utc.strftime("%Y-%m-%d %H:%M")
 
 for c in candidates:
-    k_cd = (c["target_date"], c["station_id"])
+    k_cd = (c["target_date"], c["city"].lower())
     rem_city_cap = MAX_CITY_DAY_EXPOSURE - city_day_exposure.get(k_cd, 0.0)
     if rem_city_cap < MIN_SINGLE_STAKE or available_cash < MIN_SINGLE_STAKE:
         continue
@@ -694,11 +692,12 @@ for c in candidates:
         "total_cost_usd": round(total_cost, 2),
         "shares": round(shares, 2),
         "status": "OPEN",
-        "settled_utc": "", "settle_source": "", "actual_high_u": np.nan, "actual_high_int": np.nan,
+        "settled_utc": "", "settle_source": "",
+        "actual_high_u": np.nan, "actual_high_int": np.nan,
         "payout_usd": np.nan, "net_pnl_usd": np.nan,
     }
     newly_opened_rows.append(new_row)
-    existing_keys.add((c["target_date"], c["station_id"], c["bucket_label"], c["side"]))
+    existing_keys.add((c["target_date"], c["city"].lower(), c["bucket_label"], c["side"]))
     city_day_exposure[k_cd] = city_day_exposure.get(k_cd, 0.0) + total_cost
     available_cash -= total_cost
 
@@ -708,9 +707,9 @@ if newly_opened_rows:
 ledger_df.to_csv(LEDGER_PATH, index=False, encoding="utf-8-sig")
 
 # ==========================================
-# 5. 输出战报快照至仓库
+# 5. 输出战报并写入仓库文件
 # ==========================================
-settled_df = ledger_df[ledger_df["status"].str.startswith("SETTLED", na=False)]
+settled_df = ledger_df[ledger_df["status"].astype(str).str.startswith("SETTLED", na=False)]
 open_df = ledger_df[ledger_df["status"] == "OPEN"]
 n_settled = len(settled_df)
 n_wins = int((settled_df["status"] == "SETTLED_WIN").sum())
@@ -721,16 +720,17 @@ equity_final = INITIAL_BANKROLL + realized_pnl_final
 cash_final = equity_final - open_exposure_final
 
 lines = [
-    "=" * 110,
-    f"🤖 GitHub Actions V2（实盘口径对齐版）模拟战报 | UTC {created_ts_str} | PAPER_ONLY = True",
-    "=" * 110,
+    "=" * 105,
+    f"🤖 GitHub Actions V2（实盘口径版）模拟战报 | UTC {created_ts_str} | PAPER_ONLY = True",
+    "=" * 105,
     f"💰 初始本金: ${INITIAL_BANKROLL:.2f} | 当前净值: ${equity_final:.2f} (已实现净盈亏: ${realized_pnl_final:+.2f})",
     f"📂 在途持仓: ${open_exposure_final:.2f} ({len(open_df)} 笔 OPEN) | 可用余额: ${cash_final:.2f} | 胜率: {win_rate_str}",
     f"🆕 本次新开仓: {len(newly_opened_rows)} 笔 | ⚖️ 本次新结算: {len(newly_settled_rows)} 笔",
 ]
-if not open_df.empty:
-    lines.append("\n当前在途 OPEN 持仓：")
-    lines.append(open_df[["trade_id", "city", "station_id", "target_date", "side", "bucket_label", "p_cal", "fill_price", "fee_rate", "net_edge", "total_cost_usd"]].to_string(index=False))
+if newly_settled_rows:
+    lines.append("\n✅ 本次新结算明细：")
+    cols_s = ["trade_id", "city", "target_date", "side", "bucket_label", "settle_source", "actual_high_u", "actual_high_int", "status", "net_pnl_usd"]
+    lines.append(pd.DataFrame(newly_settled_rows)[cols_s].to_string(index=False))
 
 report_txt = "\n".join(lines)
 print("\n" + report_txt, flush=True)
