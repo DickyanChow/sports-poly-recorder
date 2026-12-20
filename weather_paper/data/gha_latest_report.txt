@@ -1,18 +1,11 @@
 =========================================================================================================
-🤖 GitHub Actions V2（实盘口径版）模拟战报 | UTC 2026-12-20 06:51 | PAPER_ONLY = True
+🤖 GitHub Actions V2（实盘口径版）模拟战报 | UTC 2026-12-20 17:53 | PAPER_ONLY = True
 =========================================================================================================
-💰 初始本金: $500.00 | 当前净值: $471.31 (已实现净盈亏: $-28.69)
-📂 在途持仓: $450.00 (26 笔 OPEN) | 可用余额: $21.31 | 胜率: 72.7% (16/22)
-🆕 本次新开仓: 6 笔 | ⚖️ 本次新结算: 9 笔
+💰 初始本金: $500.00 | 当前净值: $492.41 (已实现净盈亏: $-7.59)
+📂 在途持仓: $492.41 (27 笔 OPEN) | 可用余额: $0.00 | 胜率: 75.0% (18/24)
+🆕 本次新开仓: 3 笔 | ⚖️ 本次新结算: 2 笔
 
 ✅ 本次新结算明细：
-       trade_id      city target_date    side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
-G-12170733-6312 Singapore  2026-12-19  BUY NO         32°C METAR_ROUTINE           32.0             32.0 SETTLED_LOSS       -25.00
-G-12180537-D4E4 Hong Kong  2026-12-19  BUY NO         19°C METAR_ROUTINE           15.0             15.0  SETTLED_WIN        12.71
-G-12180537-B600 Singapore  2026-12-19  BUY NO         31°C METAR_ROUTINE           32.0             32.0  SETTLED_WIN         2.77
-G-12180537-D63E Guangzhou  2026-12-19  BUY NO         12°C METAR_ROUTINE           11.0             11.0  SETTLED_WIN         8.35
-G-12180537-B0E2 Guangzhou  2026-12-19  BUY NO         13°C METAR_ROUTINE           11.0             11.0  SETTLED_WIN         2.54
-G-12180537-ED7B   Beijing  2026-12-19  BUY NO          2°C METAR_ROUTINE            1.0              1.0  SETTLED_WIN         3.98
-G-12180656-1857   Beijing  2026-12-19 BUY YES          0°C METAR_ROUTINE            1.0              1.0 SETTLED_LOSS        -5.00
-G-12180656-89C6    Taipei  2026-12-19  BUY NO         22°C METAR_ROUTINE           22.0             22.0 SETTLED_LOSS       -25.00
-G-12180656-E8F2 Hong Kong  2026-12-19  BUY NO         20°C METAR_ROUTINE           15.0             15.0  SETTLED_WIN         2.77
+       trade_id  city target_date   side bucket_label settle_source  actual_high_u  actual_high_int      status  net_pnl_usd
+G-12181817-0C85 Tokyo  2026-12-20 BUY NO         10°C METAR_ROUTINE           11.0             11.0 SETTLED_WIN        19.26
+G-12181817-5BE1 Tokyo  2026-12-20 BUY NO          9°C METAR_ROUTINE           11.0             11.0 SETTLED_WIN         1.84
