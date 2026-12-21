@@ -1,18 +1,6 @@
 =========================================================================================================
-🤖 GitHub Actions V2（实盘口径版）模拟战报 | UTC 2026-12-21 07:37 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-21 14:16 | PAPER_ONLY = True
 =========================================================================================================
 💰 初始本金: $500.00 | 当前净值: $514.92 (已实现净盈亏: $+14.92)
-📂 在途持仓: $422.41 (25 笔 OPEN) | 可用余额: $92.51 | 胜率: 78.8% (26/33)
-🆕 本次新开仓: 7 笔 | ⚖️ 本次新结算: 9 笔
-
-✅ 本次新结算明细：
-       trade_id      city target_date   side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
-G-12180537-069A    Taipei  2026-12-20 BUY NO         16°C METAR_ROUTINE           14.0             14.0  SETTLED_WIN         5.99
-G-12180656-A534   Beijing  2026-12-20 BUY NO          2°C METAR_ROUTINE            2.0              2.0 SETTLED_LOSS       -25.00
-G-12180656-3527 Singapore  2026-12-20 BUY NO         31°C METAR_ROUTINE           28.0             28.0  SETTLED_WIN         7.12
-G-12180656-2A44 Singapore  2026-12-20 BUY NO         30°C METAR_ROUTINE           28.0             28.0  SETTLED_WIN         1.93
-G-12181817-372E   Beijing  2026-12-20 BUY NO          3°C METAR_ROUTINE            2.0              2.0  SETTLED_WIN         1.27
-G-12181817-47C2    Taipei  2026-12-20 BUY NO         17°C METAR_ROUTINE           14.0             14.0  SETTLED_WIN         2.12
-G-12181817-2F8C Guangzhou  2026-12-20 BUY NO         12°C METAR_ROUTINE           10.0             10.0  SETTLED_WIN        13.27
-G-12181817-CDFC Hong Kong  2026-12-20 BUY NO         15°C METAR_ROUTINE           13.0             13.0  SETTLED_WIN        13.27
-G-12191747-BCB9 Hong Kong  2026-12-20 BUY NO         14°C METAR_ROUTINE           13.0             13.0  SETTLED_WIN         2.54
+📂 在途持仓: $485.00 (29 笔 OPEN) | 可用余额: $29.92 | 胜率: 78.8% (26/33)
+🆕 本次新开仓: 4 笔 | ⚖️ 本次新结算: 0 笔
