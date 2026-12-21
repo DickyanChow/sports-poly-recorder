@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 # ==========================================
-# 0. 安全锁与路径配置（GitHub Actions V2）
+# 0. 安全锁与路径配置（GitHub Actions V2.1）
 # ==========================================
 PAPER_ONLY = True
 assert PAPER_ONLY is True, "安全锁已触发：当前仅允许纸面模拟交易（PAPER_ONLY = True）！"
@@ -34,6 +34,7 @@ MIN_EDGE_NEAR = 0.06
 MIN_EDGE_FAR = 0.10
 SLIPPAGE_BUF = 0.01
 FALLBACK_TAKER_FEE_RATE = 0.06  # CLOB 接口不可用时的保守兜底费率
+ALLOW_BUY_YES = False           # V2.1：彻底禁用 BUY YES 新开仓，仅保留 BUY NO
 
 HEADERS_WEB = {"User-Agent": "PolymarketWeatherGHA/2.0 (paper-ab-test)"}
 
@@ -499,7 +500,10 @@ for ev in events:
             "buckets": sorted(buckets, key=lambda x: (x["lo"], x["hi"])),
         })
 
-needed_toks = list({t for ev in parsed_events for b in ev["buckets"] for t in (b["yes_tok"], b["no_tok"])})
+needed_toks = list({
+    t for ev in parsed_events for b in ev["buckets"]
+    for t in ((b["yes_tok"], b["no_tok"]) if ALLOW_BUY_YES else (b["no_tok"],))
+})
 book_map = {}
 for i in range(0, len(needed_toks), 50):
     chunk = [{"token_id": tid} for tid in needed_toks[i : i + 50]]
@@ -517,9 +521,9 @@ for i in range(0, len(needed_toks), 50):
         pass
 
 # ==========================================
-# 4. 计算 V2 校准概率、动态费率并执行纸面建仓
+# 4. 计算 V2.1 校准概率、动态费率并执行纸面建仓
 # ==========================================
-print("🌍 [4/5] 正在计算 V2 校准概率（剔除SPECI + 实时CLOB费率）并执行模拟建仓...", flush=True)
+print("🌍 [4/5] 正在计算 V2.1 校准概率（剔除SPECI + 实时CLOB费率 + 仅BUY NO）并执行模拟建仓...", flush=True)
 active_stations = sorted({ev["station_id"] for ev in parsed_events})
 metar_live = {}
 if active_stations:
@@ -625,10 +629,13 @@ for ev in parsed_events:
         p_yes_raw = float(np.mean((raw_ints >= b["lo"]) & (raw_ints <= b["hi"])))
         p_yes_cal = float(np.mean((cal_ints >= b["lo"]) & (cal_ints <= b["hi"])))
 
-        for side, tok_id, p_raw, p_cal, ask_p, usd_d in [
-            ("BUY YES", b["yes_tok"], p_yes_raw, p_yes_cal, yb.get("ask", np.nan), yb.get("ask_usd", 0.0)),
+        side_specs = [
             ("BUY NO",  b["no_tok"],  1.0 - p_yes_raw, 1.0 - p_yes_cal, nb.get("ask", np.nan), nb.get("ask_usd", 0.0)),
-        ]:
+        ]
+        if ALLOW_BUY_YES:
+            side_specs.insert(0, ("BUY YES", b["yes_tok"], p_yes_raw, p_yes_cal, yb.get("ask", np.nan), yb.get("ask_usd", 0.0)))
+
+        for side, tok_id, p_raw, p_cal, ask_p, usd_d in side_specs:
             if pd.isna(ask_p) or ask_p <= 0.02 or ask_p >= 0.96 or usd_d < MIN_ASK_USD:
                 continue
             if (tdate, ev["city"].lower(), b["label"], side) in existing_keys:
@@ -721,7 +728,7 @@ cash_final = equity_final - open_exposure_final
 
 lines = [
     "=" * 105,
-    f"🤖 GitHub Actions V2（实盘口径版）模拟战报 | UTC {created_ts_str} | PAPER_ONLY = True",
+    f"🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC {created_ts_str} | PAPER_ONLY = True",
     "=" * 105,
     f"💰 初始本金: ${INITIAL_BANKROLL:.2f} | 当前净值: ${equity_final:.2f} (已实现净盈亏: ${realized_pnl_final:+.2f})",
     f"📂 在途持仓: ${open_exposure_final:.2f} ({len(open_df)} 笔 OPEN) | 可用余额: ${cash_final:.2f} | 胜率: {win_rate_str}",
