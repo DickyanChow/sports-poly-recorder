@@ -1,6 +1,21 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-21 14:16 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-21 21:47 | PAPER_ONLY = True
 =========================================================================================================
-💰 初始本金: $500.00 | 当前净值: $514.92 (已实现净盈亏: $+14.92)
-📂 在途持仓: $485.00 (29 笔 OPEN) | 可用余额: $29.92 | 胜率: 78.8% (26/33)
-🆕 本次新开仓: 4 笔 | ⚖️ 本次新结算: 0 笔
+💰 初始本金: $500.00 | 当前净值: $454.97 (已实现净盈亏: $-45.03)
+📂 在途持仓: $340.00 (20 笔 OPEN) | 可用余额: $114.97 | 胜率: 73.3% (33/45)
+🆕 本次新开仓: 3 笔 | ⚖️ 本次新结算: 12 笔
+
+✅ 本次新结算明细：
+       trade_id      city target_date    side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
+G-12190642-1E82  Shanghai  2026-12-21  BUY NO          7°C METAR_ROUTINE            7.0              7.0 SETTLED_LOSS       -25.00
+G-12190642-CEED Singapore  2026-12-21 BUY YES         30°C METAR_ROUTINE           31.0             31.0 SETTLED_LOSS       -24.76
+G-12191747-E7D4   Beijing  2026-12-21  BUY NO          4°C METAR_ROUTINE            4.0              4.0 SETTLED_LOSS       -25.00
+G-12191747-179C   Beijing  2026-12-21 BUY YES          3°C METAR_ROUTINE            4.0              4.0 SETTLED_LOSS        -5.00
+G-12191747-D737 Hong Kong  2026-12-21  BUY NO         15°C METAR_ROUTINE           15.0             15.0 SETTLED_LOSS       -25.00
+G-12191747-33C2     Tokyo  2026-12-21  BUY NO          5°C METAR_ROUTINE            6.0              6.0  SETTLED_WIN        11.63
+G-12191747-E76C Hong Kong  2026-12-21  BUY NO         16°C METAR_ROUTINE           15.0             15.0  SETTLED_WIN         3.55
+G-12191747-BF3B Singapore  2026-12-21  BUY NO         33°C METAR_ROUTINE           31.0             31.0  SETTLED_WIN         0.97
+G-12191747-7382     Tokyo  2026-12-21  BUY NO          4°C METAR_ROUTINE            6.0              6.0  SETTLED_WIN         1.84
+G-12200651-A0E5    Taipei  2026-12-21  BUY NO         16°C METAR_ROUTINE           17.0             17.0  SETTLED_WIN        10.14
+G-12200651-73F9 Guangzhou  2026-12-21  BUY NO         15°C METAR_ROUTINE           11.0             11.0  SETTLED_WIN        14.18
+G-12200651-7BDB Guangzhou  2026-12-21  BUY NO         14°C METAR_ROUTINE           11.0             11.0  SETTLED_WIN         2.50
