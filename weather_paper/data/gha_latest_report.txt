@@ -1,6 +1,19 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-23 07:36 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-23 19:40 | PAPER_ONLY = True
 =========================================================================================================
-💰 初始本金: $500.00 | 当前净值: $378.40 (已实现净盈亏: $-121.60)
-📂 在途持仓: $378.40 (23 笔 OPEN) | 可用余额: $0.00 | 胜率: 70.2% (40/57)
-🆕 本次新开仓: 9 笔 | ⚖️ 本次新结算: 0 笔
+💰 初始本金: $500.00 | 当前净值: $368.38 (已实现净盈亏: $-131.62)
+📂 在途持仓: $260.00 (16 笔 OPEN) | 可用余额: $108.38 | 胜率: 68.7% (46/67)
+🆕 本次新开仓: 3 笔 | ⚖️ 本次新结算: 10 笔
+
+✅ 本次新结算明细：
+       trade_id      city target_date   side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
+G-12210737-F045  Shanghai  2026-12-23 BUY NO         11°C METAR_ROUTINE           12.0             12.0  SETTLED_WIN        11.12
+G-12210737-8FA3  Shanghai  2026-12-23 BUY NO         10°C METAR_ROUTINE           12.0             12.0  SETTLED_WIN         1.50
+G-12210737-D4FE Singapore  2026-12-23 BUY NO         32°C METAR_ROUTINE           31.0             31.0  SETTLED_WIN        11.12
+G-12210737-9591 Singapore  2026-12-23 BUY NO         31°C METAR_ROUTINE           31.0             31.0 SETTLED_LOSS        -5.00
+G-12211416-2041    Taipei  2026-12-23 BUY NO         29°C METAR_ROUTINE           27.0             27.0  SETTLED_WIN         8.78
+G-12211416-492E Hong Kong  2026-12-23 BUY NO         22°C METAR_ROUTINE           22.0             22.0 SETTLED_LOSS       -25.00
+G-12212147-BC4E   Beijing  2026-12-23 BUY NO          7°C METAR_ROUTINE            7.0              7.0 SETTLED_LOSS       -25.00
+G-12212147-7CEA   Beijing  2026-12-23 BUY NO          6°C METAR_ROUTINE            7.0              7.0  SETTLED_WIN         2.65
+G-12221959-3BDE    Taipei  2026-12-23 BUY NO         27°C METAR_ROUTINE           27.0             27.0 SETTLED_LOSS        -5.00
+G-12221959-361E     Tokyo  2026-12-23 BUY NO         12°C METAR_ROUTINE           10.0             10.0  SETTLED_WIN        14.81
