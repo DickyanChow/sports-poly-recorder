@@ -1,6 +1,15 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-25 07:53 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-25 19:25 | PAPER_ONLY = True
 =========================================================================================================
-💰 初始本金: $500.00 | 当前净值: $373.56 (已实现净盈亏: $-126.44)
-📂 在途持仓: $195.00 (11 笔 OPEN) | 可用余额: $178.56 | 胜率: 67.5% (54/80)
-🆕 本次新开仓: 1 笔 | ⚖️ 本次新结算: 0 笔
+💰 初始本金: $500.00 | 当前净值: $376.52 (已实现净盈亏: $-123.48)
+📂 在途持仓: $185.00 (9 笔 OPEN) | 可用余额: $191.52 | 胜率: 68.6% (59/86)
+🆕 本次新开仓: 4 笔 | ⚖️ 本次新结算: 6 笔
+
+✅ 本次新结算明细：
+       trade_id       city target_date   side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
+G-12230736-0675 Wellington  2026-12-25 BUY NO         22°C METAR_ROUTINE           22.0             22.0 SETTLED_LOSS       -25.00
+G-12230736-B158      Tokyo  2026-12-25 BUY NO         10°C METAR_ROUTINE           11.0             11.0  SETTLED_WIN        13.27
+G-12231940-C8DA      Tokyo  2026-12-25 BUY NO          9°C METAR_ROUTINE           11.0             11.0  SETTLED_WIN         1.06
+G-12240740-B1BE  Singapore  2026-12-25 BUY NO         31°C METAR_ROUTINE           30.0             30.0  SETTLED_WIN        12.16
+G-12240740-8818  Singapore  2026-12-25 BUY NO         32°C METAR_ROUTINE           30.0             30.0  SETTLED_WIN         0.86
+G-12241938-8A7C Wellington  2026-12-25 BUY NO         23°C METAR_ROUTINE           22.0             22.0  SETTLED_WIN         0.61
