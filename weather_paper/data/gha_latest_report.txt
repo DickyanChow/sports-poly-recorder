@@ -1,22 +1,6 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-24 19:38 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-25 07:53 | PAPER_ONLY = True
 =========================================================================================================
 💰 初始本金: $500.00 | 当前净值: $373.56 (已实现净盈亏: $-126.44)
-📂 在途持仓: $170.00 (10 笔 OPEN) | 可用余额: $203.56 | 胜率: 67.5% (54/80)
-🆕 本次新开仓: 2 笔 | ⚖️ 本次新结算: 13 笔
-
-✅ 本次新结算明细：
-       trade_id       city target_date   side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
-G-12220745-05DD      Tokyo  2026-12-24 BUY NO         17°C METAR_ROUTINE           16.0             16.0  SETTLED_WIN        10.14
-G-12220745-0162  Singapore  2026-12-24 BUY NO         33°C METAR_ROUTINE           33.0             33.0 SETTLED_LOSS       -25.00
-G-12220745-827D      Tokyo  2026-12-24 BUY NO         16°C METAR_ROUTINE           16.0             16.0 SETTLED_LOSS        -5.00
-G-12221959-6A8D     Taipei  2026-12-24 BUY NO         28°C METAR_ROUTINE           27.0             27.0  SETTLED_WIN         5.29
-G-12230736-9CFD  Hong Kong  2026-12-24 BUY NO         23°C METAR_ROUTINE           25.0             25.0  SETTLED_WIN        24.51
-G-12230736-E523 Wellington  2026-12-24 BUY NO         21°C METAR_ROUTINE           20.0             20.0  SETTLED_WIN        12.16
-G-12230736-A4BE  Singapore  2026-12-24 BUY NO         32°C METAR_ROUTINE           33.0             33.0  SETTLED_WIN         3.85
-G-12230736-F063 Wellington  2026-12-24 BUY NO         20°C METAR_ROUTINE           20.0             20.0 SETTLED_LOSS        -5.00
-G-12230736-D5EB  Hong Kong  2026-12-24 BUY NO         22°C METAR_ROUTINE           25.0             25.0  SETTLED_WIN         1.13
-G-12230736-D639    Beijing  2026-12-24 BUY NO          1°C METAR_ROUTINE            1.0              1.0 SETTLED_LOSS       -15.80
-G-12230736-F7C8  Guangzhou  2026-12-24 BUY NO         21°C METAR_ROUTINE           21.0             21.0 SETTLED_LOSS        -9.21
-G-12231940-BC11    Beijing  2026-12-24 BUY NO          2°C METAR_ROUTINE            1.0              1.0  SETTLED_WIN         4.27
-G-12231940-E43F  Guangzhou  2026-12-24 BUY NO         20°C METAR_ROUTINE           21.0             21.0  SETTLED_WIN         3.84
+📂 在途持仓: $195.00 (11 笔 OPEN) | 可用余额: $178.56 | 胜率: 67.5% (54/80)
+🆕 本次新开仓: 1 笔 | ⚖️ 本次新结算: 0 笔
