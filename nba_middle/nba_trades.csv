@@ -1,0 +1,1 @@
+trade_id,game_id,game_date,matchup,status,leg1_time_utc,leg1_side,leg1_line,leg1_raw_odds,leg1_fill_odds,leg1_stake,leg1_api_age_sec,leg2_node,leg2_time_utc,leg2_side,leg2_line,leg2_raw_odds,leg2_fill_odds,leg2_stake,leg2_api_age_sec,middle_width,final_away_score,final_home_score,final_total,outcome,leg1_pnl,leg2_pnl,total_pnl,hold_pnl,balance_after

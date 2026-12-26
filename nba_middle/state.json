@@ -1,0 +1,16 @@
+{
+  "paper_only": true,
+  "balance": 2000.0,
+  "initial_balance": 2000.0,
+  "stake_per_leg": 40.0,
+  "slippage": 0.03,
+  "realized_pnl": 0.0,
+  "hold_realized_pnl": 0.0,
+  "daily_credit_limit": 50,
+  "api_credits": {
+    "date": "2026-12-26",
+    "used": 0
+  },
+  "processed": {},
+  "open_positions": {}
+}
