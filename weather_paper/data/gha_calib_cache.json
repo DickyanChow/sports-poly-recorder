@@ -1,60 +1,60 @@
 {
-  "calib_date": "2026-12-26",
+  "calib_date": "2026-12-27",
   "stations": {
     "VHHH": {
       "city": "Hong Kong",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 1.023,
-      "std": 1.123,
+      "bias": 1.008,
+      "std": 1.131,
       "n": 30
     },
     "ZGGG": {
       "city": "Guangzhou",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.51,
-      "std": 1.523,
+      "bias": 0.512,
+      "std": 1.522,
       "n": 30
     },
     "ZGSZ": {
       "city": "Shenzhen",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": -0.967,
-      "std": 1.243,
+      "bias": -0.948,
+      "std": 1.269,
       "n": 30
     },
     "ZSPD": {
       "city": "Shanghai",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.413,
-      "std": 0.784,
+      "bias": 0.384,
+      "std": 0.783,
       "n": 30
     },
     "RJTT": {
       "city": "Tokyo",
       "unit": "C",
       "utc_offset": 32400,
-      "bias": 0.558,
-      "std": 0.963,
+      "bias": 0.579,
+      "std": 0.991,
       "n": 30
     },
     "NZWN": {
       "city": "Wellington",
       "unit": "C",
       "utc_offset": 46800,
-      "bias": 1.246,
-      "std": 1.013,
+      "bias": 1.269,
+      "std": 0.997,
       "n": 30
     },
     "WSSS": {
       "city": "Singapore",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.515,
-      "std": 0.971,
+      "bias": 0.535,
+      "std": 0.949,
       "n": 30
     },
     "ZBAA": {
@@ -69,8 +69,8 @@
       "city": "Seoul",
       "unit": "C",
       "utc_offset": 32400,
-      "bias": 0.105,
-      "std": 1.256,
+      "bias": 0.152,
+      "std": 1.244,
       "n": 30
     }
   }
