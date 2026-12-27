@@ -2,20 +2,25 @@ name: NBA Middle Paper Engine V2
 
 on:
   schedule:
-    # UTC 17:00-23:55 & 00:00-06:55 (GMT+8 01:00-14:55), every 5 minutes
-    - cron: "*/5 17-23,0-6 * * *"
+    # UTC 16:30 (北京时间 00:30)
+    - cron: '30 16 * * *'
+    # UTC 21:30 (北京时间 05:30)
+    - cron: '30 21 * * *'
+    # UTC 02:30 (北京时间 10:30)
+    - cron: '30 2 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: nba-middle-v2
+  group: nba-middle-paper-v2
   cancel-in-progress: false
 
 jobs:
   run-nba-middle:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,21 +30,57 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run NBA Middle Engine V2
+      - name: Run NBA Middle Engine V2 (self-loop)
+        timeout-minutes: 300
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: |
-          python nba_middle/engine.py
-
-      - name: Commit and push updated state and logs
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nba_middle/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(nba-middle): update simulation ledger & state [skip ci]"
-            git pull --rebase origin main
-            git push origin main
-          else
-            echo "No changes in nba_middle/ to commit."
-          fi
+
+          START_TIME=$(date +%s)
+          DURATION=17400
+          CYCLE=0
+          PENDING_PUSH=0
+
+          while true; do
+            CYCLE=$((CYCLE + 1))
+            echo "=== Cycle $CYCLE started at $(date -u '+%Y-%m-%d %H:%M:%S UTC') ==="
+
+            python nba_middle/engine.py || echo "Run error, retry next cycle"
+
+            if [ -n "$(git status --porcelain nba_middle/)" ]; then
+              git add nba_middle/
+              if ! git diff --cached --quiet; then
+                git commit -m "chore(nba-middle): update simulation ledger & state [skip ci]"
+                PENDING_PUSH=1
+              fi
+            fi
+
+            if [ "$PENDING_PUSH" -eq 1 ]; then
+              if git pull --rebase origin main && git push origin main; then
+                PENDING_PUSH=0
+              else
+                echo "Git sync error, retry next cycle"
+                git rebase --abort 2>/dev/null || true
+              fi
+            else
+              echo "No changes in nba_middle/ to commit."
+            fi
+
+            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+              echo "workflow_dispatch triggered: completed 1 cycle, exiting."
+              break
+            fi
+
+            ELAPSED=$(( $(date +%s) - START_TIME ))
+            REMAINING=$((DURATION - ELAPSED))
+            if [ "$ELAPSED" -ge "$DURATION" ] || [ "$REMAINING" -lt 180 ]; then
+              echo "Loop window completed (elapsed=${ELAPSED}s, target=${DURATION}s), exiting."
+              break
+            fi
+
+            echo "Cycle $CYCLE done (elapsed=${ELAPSED}s/${DURATION}s). Sleeping 180s..."
+            sleep 180
+          done
