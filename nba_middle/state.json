@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-27",
-    "used": 0
+    "used": 1
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -17,7 +17,93 @@
     "401910190:PREGAME": "2026-12-27T00:06:11Z",
     "401910191:PREGAME": "2026-12-27T00:06:11Z",
     "401910194:PREGAME": "2026-12-27T05:35:58Z",
-    "401910195:PREGAME": "2026-12-27T20:54:31Z"
+    "401910195:PREGAME": "2026-12-27T20:54:31Z",
+    "401910196:PREGAME": "2026-12-27T22:36:43Z",
+    "401910197:PREGAME": "2026-12-27T22:36:43Z",
+    "401910198:PREGAME": "2026-12-27T22:36:43Z",
+    "401910199:PREGAME": "2026-12-27T22:36:43Z",
+    "401910200:PREGAME": "2026-12-27T22:36:43Z"
   },
-  "open_positions": {}
+  "open_positions": {
+    "401910196": {
+      "trade_id": "NBA-20261227-401910196",
+      "game_id": "401910196",
+      "game_date": "2026-12-27",
+      "matchup": "WSH@CLE",
+      "leg1": {
+        "time_utc": "2026-12-27T22:36:43Z",
+        "side": "OVER",
+        "line": 228.5,
+        "raw_odds": 1.97,
+        "fill_odds": 1.94,
+        "stake": 40.0,
+        "api_age_sec": 7.14
+      },
+      "leg2": null
+    },
+    "401910197": {
+      "trade_id": "NBA-20261227-401910197",
+      "game_id": "401910197",
+      "game_date": "2026-12-27",
+      "matchup": "CHA@MIA",
+      "leg1": {
+        "time_utc": "2026-12-27T22:36:43Z",
+        "side": "OVER",
+        "line": 216.5,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 7.14
+      },
+      "leg2": null
+    },
+    "401910198": {
+      "trade_id": "NBA-20261227-401910198",
+      "game_id": "401910198",
+      "game_date": "2026-12-27",
+      "matchup": "BKN@NY",
+      "leg1": {
+        "time_utc": "2026-12-27T22:36:43Z",
+        "side": "OVER",
+        "line": 212.5,
+        "raw_odds": 1.94,
+        "fill_odds": 1.91,
+        "stake": 40.0,
+        "api_age_sec": 7.14
+      },
+      "leg2": null
+    },
+    "401910199": {
+      "trade_id": "NBA-20261227-401910199",
+      "game_id": "401910199",
+      "game_date": "2026-12-27",
+      "matchup": "MIL@ORL",
+      "leg1": {
+        "time_utc": "2026-12-27T22:36:43Z",
+        "side": "UNDER",
+        "line": 221.5,
+        "raw_odds": 2.03,
+        "fill_odds": 2.0,
+        "stake": 40.0,
+        "api_age_sec": 7.14
+      },
+      "leg2": null
+    },
+    "401910200": {
+      "trade_id": "NBA-20261227-401910200",
+      "game_id": "401910200",
+      "game_date": "2026-12-27",
+      "matchup": "UTAH@SAC",
+      "leg1": {
+        "time_utc": "2026-12-27T22:36:43Z",
+        "side": "OVER",
+        "line": 234.5,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 7.14
+      },
+      "leg2": null
+    }
+  }
 }
