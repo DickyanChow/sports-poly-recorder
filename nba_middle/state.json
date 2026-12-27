@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-27",
-    "used": 1
+    "used": 2
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -22,7 +22,12 @@
     "401910197:PREGAME": "2026-12-27T22:36:43Z",
     "401910198:PREGAME": "2026-12-27T22:36:43Z",
     "401910199:PREGAME": "2026-12-27T22:36:43Z",
-    "401910200:PREGAME": "2026-12-27T22:36:43Z"
+    "401910200:PREGAME": "2026-12-27T22:36:43Z",
+    "401910201:PREGAME": "2026-12-27T23:36:51Z",
+    "401910202:PREGAME": "2026-12-27T23:36:51Z",
+    "401910197:Q1_END": "2026-12-27T23:36:51Z",
+    "401910199:Q1_END": "2026-12-27T23:36:51Z",
+    "401910200:Q1_END": "2026-12-27T23:36:51Z"
   },
   "open_positions": {
     "401910196": {
@@ -102,6 +107,48 @@
         "fill_odds": 1.92,
         "stake": 40.0,
         "api_age_sec": 7.14
+      },
+      "leg2": {
+        "node": "Q1_END",
+        "time_utc": "2026-12-27T23:36:51Z",
+        "side": "UNDER",
+        "line": 244.5,
+        "raw_odds": 1.94,
+        "fill_odds": 1.91,
+        "stake": 40.0,
+        "api_age_sec": 8.24,
+        "middle_width": 10.0
+      }
+    },
+    "401910201": {
+      "trade_id": "NBA-20261228-401910201",
+      "game_id": "401910201",
+      "game_date": "2026-12-28",
+      "matchup": "POR@DET",
+      "leg1": {
+        "time_utc": "2026-12-27T23:36:51Z",
+        "side": "UNDER",
+        "line": 218.5,
+        "raw_odds": 2.01,
+        "fill_odds": 1.98,
+        "stake": 40.0,
+        "api_age_sec": 8.24
+      },
+      "leg2": null
+    },
+    "401910202": {
+      "trade_id": "NBA-20261228-401910202",
+      "game_id": "401910202",
+      "game_date": "2026-12-28",
+      "matchup": "ATL@SA",
+      "leg1": {
+        "time_utc": "2026-12-27T23:36:51Z",
+        "side": "UNDER",
+        "line": 217.5,
+        "raw_odds": 2.01,
+        "fill_odds": 1.98,
+        "stake": 40.0,
+        "api_age_sec": 8.24
       },
       "leg2": null
     }
