@@ -1,6 +1,20 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-27 07:34 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-27 18:33 | PAPER_ONLY = True
 =========================================================================================================
-💰 初始本金: $500.00 | 当前净值: $464.30 (已实现净盈亏: $-35.70)
-📂 在途持仓: $415.00 (23 笔 OPEN) | 可用余额: $49.30 | 胜率: 70.7% (65/92)
-🆕 本次新开仓: 6 笔 | ⚖️ 本次新结算: 0 笔
+💰 初始本金: $500.00 | 当前净值: $462.31 (已实现净盈亏: $-37.69)
+📂 在途持仓: $315.00 (19 笔 OPEN) | 可用余额: $147.31 | 胜率: 70.9% (73/103)
+🆕 本次新开仓: 7 笔 | ⚖️ 本次新结算: 11 笔
+
+✅ 本次新结算明细：
+       trade_id       city target_date   side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
+G-12251925-560D      Tokyo  2026-12-27 BUY NO          7°C METAR_ROUTINE            9.0              9.0  SETTLED_WIN        17.05
+G-12251925-860F    Beijing  2026-12-27 BUY NO          5°C METAR_ROUTINE            4.0              4.0  SETTLED_WIN         8.35
+G-12251925-D9A7      Tokyo  2026-12-27 BUY NO          8°C METAR_ROUTINE            9.0              9.0  SETTLED_WIN         1.93
+G-12260736-B7C0    Beijing  2026-12-27 BUY NO          4°C METAR_ROUTINE            4.0              4.0 SETTLED_LOSS        -5.00
+G-12260736-2BA1  Hong Kong  2026-12-27 BUY NO         15°C METAR_ROUTINE           15.0             15.0 SETTLED_LOSS       -25.00
+G-12260736-B2E1  Hong Kong  2026-12-27 BUY NO         14°C METAR_ROUTINE           15.0             15.0  SETTLED_WIN         1.42
+G-12260736-63E5 Wellington  2026-12-27 BUY NO         25°C METAR_ROUTINE           25.0             25.0 SETTLED_LOSS       -25.00
+G-12260736-3D92  Guangzhou  2026-12-27 BUY NO         16°C METAR_ROUTINE           15.0             15.0  SETTLED_WIN        14.45
+G-12260736-B8DC  Singapore  2026-12-27 BUY NO         29°C METAR_ROUTINE           27.0             27.0  SETTLED_WIN         5.64
+G-12261816-95CE Wellington  2026-12-27 BUY NO         24°C METAR_ROUTINE           25.0             25.0  SETTLED_WIN         1.84
+G-12261816-ECCA  Singapore  2026-12-27 BUY NO         28°C METAR_ROUTINE           27.0             27.0  SETTLED_WIN         2.33
