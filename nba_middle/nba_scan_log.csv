@@ -1,2 +1,5 @@
 timestamp_utc,game_id,matchup,node,event_status,period,clock,away_score,home_score,action,reason,leg1_side,leg1_line,live_line,middle_width,raw_odds,fill_odds,api_age_sec,credits_used_today
 2026-12-26T20:39:36Z,401910188,CHA@ATL,PREGAME,12/26 - 3:30 PM EST,0,0.0,0,0,EXECUTION_MISSED,pregame_window_missed_no_backfill,,,,,,,,0
+2026-12-27T00:06:11Z,401910189,IND@UTAH,PREGAME,8:02 - 4th,4,8:02,103,94,EXECUTION_MISSED,pregame_window_missed_no_backfill,,,,,,,,0
+2026-12-27T00:06:11Z,401910190,NO@BKN,PREGAME,35.8 - 2nd,2,35.8,50,55,EXECUTION_MISSED,pregame_window_missed_no_backfill,,,,,,,,0
+2026-12-27T00:06:11Z,401910191,TOR@ORL,PREGAME,12/26 - 7:00 PM EST,0,0.0,0,0,EXECUTION_MISSED,pregame_window_missed_no_backfill,,,,,,,,0

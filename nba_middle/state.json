@@ -8,11 +8,14 @@
   "hold_realized_pnl": 0.0,
   "daily_credit_limit": 50,
   "api_credits": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "used": 0
   },
   "processed": {
-    "401910188:PREGAME": "2026-12-26T20:39:36Z"
+    "401910188:PREGAME": "2026-12-26T20:39:36Z",
+    "401910189:PREGAME": "2026-12-27T00:06:11Z",
+    "401910190:PREGAME": "2026-12-27T00:06:11Z",
+    "401910191:PREGAME": "2026-12-27T00:06:11Z"
   },
   "open_positions": {}
 }
