@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 2069.6,
+  "balance": 2066.4,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": 69.6,
-  "hold_realized_pnl": 73.2,
+  "realized_pnl": 66.4,
+  "hold_realized_pnl": 110.0,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-28",
@@ -46,35 +46,11 @@
     "401910200:SETTLED": "2026-12-28T01:34:31Z",
     "401910205:PREGAME": "2026-12-28T01:37:33Z",
     "401910206:PREGAME": "2026-12-28T01:37:33Z",
-    "401910198:SETTLED": "2026-12-28T01:40:36Z"
+    "401910198:SETTLED": "2026-12-28T01:40:36Z",
+    "401910197:SETTLED": "2026-12-28T01:43:37Z",
+    "401910203:Q1_END": "2026-12-28T01:43:37Z"
   },
   "open_positions": {
-    "401910197": {
-      "trade_id": "NBA-20261227-401910197",
-      "game_id": "401910197",
-      "game_date": "2026-12-27",
-      "matchup": "CHA@MIA",
-      "leg1": {
-        "time_utc": "2026-12-27T22:36:43Z",
-        "side": "OVER",
-        "line": 216.5,
-        "raw_odds": 1.95,
-        "fill_odds": 1.92,
-        "stake": 40.0,
-        "api_age_sec": 7.14
-      },
-      "leg2": {
-        "node": "HALFTIME",
-        "time_utc": "2026-12-28T00:09:58Z",
-        "side": "UNDER",
-        "line": 237.5,
-        "raw_odds": 1.9,
-        "fill_odds": 1.87,
-        "stake": 40.0,
-        "api_age_sec": 8.09,
-        "middle_width": 21.0
-      }
-    },
     "401910201": {
       "trade_id": "NBA-20261228-401910201",
       "game_id": "401910201",
