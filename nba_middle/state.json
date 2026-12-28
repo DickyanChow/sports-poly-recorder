@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 2000.0,
+  "balance": 2073.2,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": 0.0,
-  "hold_realized_pnl": 0.0,
+  "realized_pnl": 73.2,
+  "hold_realized_pnl": 36.8,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-28",
@@ -42,7 +42,8 @@
     "401910204:PREGAME": "2026-12-28T01:07:24Z",
     "401910201:HALFTIME": "2026-12-28T01:16:27Z",
     "401910196:SETTLED": "2026-12-28T01:25:29Z",
-    "401910199:SETTLED": "2026-12-28T01:25:29Z"
+    "401910199:SETTLED": "2026-12-28T01:25:29Z",
+    "401910200:SETTLED": "2026-12-28T01:34:31Z"
   },
   "open_positions": {
     "401910197": {
@@ -95,32 +96,6 @@
         "stake": 40.0,
         "api_age_sec": 7.52,
         "middle_width": 8.0
-      }
-    },
-    "401910200": {
-      "trade_id": "NBA-20261227-401910200",
-      "game_id": "401910200",
-      "game_date": "2026-12-27",
-      "matchup": "UTAH@SAC",
-      "leg1": {
-        "time_utc": "2026-12-27T22:36:43Z",
-        "side": "OVER",
-        "line": 234.5,
-        "raw_odds": 1.95,
-        "fill_odds": 1.92,
-        "stake": 40.0,
-        "api_age_sec": 7.14
-      },
-      "leg2": {
-        "node": "Q1_END",
-        "time_utc": "2026-12-27T23:36:51Z",
-        "side": "UNDER",
-        "line": 244.5,
-        "raw_odds": 1.94,
-        "fill_odds": 1.91,
-        "stake": 40.0,
-        "api_age_sec": 8.24,
-        "middle_width": 10.0
       }
     },
     "401910201": {
