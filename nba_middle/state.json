@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-28",
-    "used": 5
+    "used": 6
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -32,7 +32,8 @@
     "401910198:Q1_END": "2026-12-27T23:39:53Z",
     "401910197:HALFTIME": "2026-12-28T00:09:58Z",
     "401910199:HALFTIME": "2026-12-28T00:13:00Z",
-    "401910196:HALFTIME": "2026-12-28T00:25:08Z"
+    "401910196:HALFTIME": "2026-12-28T00:25:08Z",
+    "401910203:PREGAME": "2026-12-28T00:37:11Z"
   },
   "open_positions": {
     "401910196": {
@@ -174,6 +175,22 @@
         "fill_odds": 1.98,
         "stake": 40.0,
         "api_age_sec": 8.24
+      },
+      "leg2": null
+    },
+    "401910203": {
+      "trade_id": "NBA-20261228-401910203",
+      "game_id": "401910203",
+      "game_date": "2026-12-28",
+      "matchup": "IND@DEN",
+      "leg1": {
+        "time_utc": "2026-12-28T00:37:11Z",
+        "side": "OVER",
+        "line": 232.0,
+        "raw_odds": 1.98,
+        "fill_odds": 1.95,
+        "stake": 40.0,
+        "api_age_sec": 0.7
       },
       "leg2": null
     }
