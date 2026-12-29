@@ -1,6 +1,20 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-29 08:39 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-29 20:55 | PAPER_ONLY = True
 =========================================================================================================
-💰 初始本金: $500.00 | 当前净值: $420.20 (已实现净盈亏: $-79.80)
-📂 在途持仓: $365.00 (21 笔 OPEN) | 可用余额: $55.20 | 胜率: 69.3% (79/114)
-🆕 本次新开仓: 7 笔 | ⚖️ 本次新结算: 0 笔
+💰 初始本金: $500.00 | 当前净值: $442.33 (已实现净盈亏: $-57.67)
+📂 在途持仓: $175.00 (11 笔 OPEN) | 可用余额: $267.33 | 胜率: 70.4% (88/125)
+🆕 本次新开仓: 1 笔 | ⚖️ 本次新结算: 11 笔
+
+✅ 本次新结算明细：
+       trade_id       city target_date   side   bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
+G-12270734-7D90      Tokyo  2026-12-29 BUY NO           11°C METAR_ROUTINE           11.0             11.0 SETTLED_LOSS       -25.00
+G-12270734-77B0  Singapore  2026-12-29 BUY NO           32°C METAR_ROUTINE           30.0             30.0  SETTLED_WIN         4.62
+G-12270734-AB64 Wellington  2026-12-29 BUY NO           21°C METAR_ROUTINE           20.0             20.0  SETTLED_WIN         8.78
+G-12271833-2982    Beijing  2026-12-29 BUY NO            5°C METAR_ROUTINE            7.0              7.0  SETTLED_WIN        16.37
+G-12271833-B308    Beijing  2026-12-29 BUY NO            6°C METAR_ROUTINE            7.0              7.0  SETTLED_WIN         1.59
+G-12271833-A95F  Guangzhou  2026-12-29 BUY NO 23°C or higher METAR_ROUTINE           17.0             17.0  SETTLED_WIN         6.97
+G-12271833-0412  Guangzhou  2026-12-29 BUY NO           22°C METAR_ROUTINE           17.0             17.0  SETTLED_WIN         1.93
+G-12271833-C27B  Singapore  2026-12-29 BUY NO           31°C METAR_ROUTINE           30.0             30.0  SETTLED_WIN         2.12
+G-12280834-0C65     Taipei  2026-12-29 BUY NO           21°C METAR_ROUTINE           18.0             18.0  SETTLED_WIN         7.52
+G-12280834-B311  Hong Kong  2026-12-29 BUY NO           19°C METAR_ROUTINE           20.0             20.0  SETTLED_WIN         2.23
+G-12282329-0048  Hong Kong  2026-12-29 BUY NO           20°C METAR_ROUTINE           20.0             20.0 SETTLED_LOSS        -5.00
