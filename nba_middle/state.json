@@ -8,8 +8,8 @@
   "hold_realized_pnl": 105.2,
   "daily_credit_limit": 50,
   "api_credits": {
-    "date": "2026-12-28",
-    "used": 13
+    "date": "2026-12-29",
+    "used": 1
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -54,7 +54,26 @@
     "401910203:SETTLED": "2026-12-28T10:12:27Z",
     "401910204:SETTLED": "2026-12-28T10:12:27Z",
     "401910205:SETTLED": "2026-12-28T10:12:27Z",
-    "401910206:SETTLED": "2026-12-28T10:12:27Z"
+    "401910206:SETTLED": "2026-12-28T10:12:27Z",
+    "401910207:PREGAME": "2026-12-29T00:45:56Z",
+    "401910208:PREGAME": "2026-12-29T00:45:56Z"
   },
-  "open_positions": {}
+  "open_positions": {
+    "401910208": {
+      "trade_id": "NBA-20261229-401910208",
+      "game_id": "401910208",
+      "game_date": "2026-12-29",
+      "matchup": "CLE@BOS",
+      "leg1": {
+        "time_utc": "2026-12-29T00:45:56Z",
+        "side": "UNDER",
+        "line": 222.5,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 7.5
+      },
+      "leg2": null
+    }
+  }
 }
