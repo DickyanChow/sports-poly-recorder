@@ -1,20 +1,6 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-28 23:29 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-29 08:39 | PAPER_ONLY = True
 =========================================================================================================
 💰 初始本金: $500.00 | 当前净值: $420.20 (已实现净盈亏: $-79.80)
-📂 在途持仓: $270.00 (14 笔 OPEN) | 可用余额: $150.20 | 胜率: 69.3% (79/114)
-🆕 本次新开仓: 3 笔 | ⚖️ 本次新结算: 11 笔
-
-✅ 本次新结算明细：
-       trade_id       city target_date   side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
-G-12260736-E352 Wellington  2026-12-28 BUY NO         22°C METAR_ROUTINE           22.0             22.0 SETTLED_LOSS       -25.00
-G-12260736-CEC7 Wellington  2026-12-28 BUY NO         21°C METAR_ROUTINE           22.0             22.0  SETTLED_WIN         4.01
-G-12260736-45FD    Beijing  2026-12-28 BUY NO          6°C METAR_ROUTINE            6.0              6.0 SETTLED_LOSS       -25.00
-G-12261816-7B46      Tokyo  2026-12-28 BUY NO         11°C METAR_ROUTINE           11.0             11.0 SETTLED_LOSS       -25.00
-G-12261816-CE14    Beijing  2026-12-28 BUY NO          4°C METAR_ROUTINE            6.0              6.0  SETTLED_WIN         1.67
-G-12261816-6D93  Hong Kong  2026-12-28 BUY NO         18°C METAR_ROUTINE           16.0             16.0  SETTLED_WIN        14.45
-G-12270734-75A1  Guangzhou  2026-12-28 BUY NO         18°C METAR_ROUTINE           19.0             19.0  SETTLED_WIN        13.85
-G-12270734-8787  Hong Kong  2026-12-28 BUY NO         16°C METAR_ROUTINE           16.0             16.0 SETTLED_LOSS        -5.00
-G-12270734-28FF  Singapore  2026-12-28 BUY NO         28°C METAR_ROUTINE           26.0             26.0  SETTLED_WIN         8.35
-G-12271833-8B7C  Guangzhou  2026-12-28 BUY NO         19°C METAR_ROUTINE           19.0             19.0 SETTLED_LOSS        -5.00
-G-12271833-D8AA      Tokyo  2026-12-28 BUY NO         12°C METAR_ROUTINE           11.0             11.0  SETTLED_WIN         0.56
+📂 在途持仓: $365.00 (21 笔 OPEN) | 可用余额: $55.20 | 胜率: 69.3% (79/114)
+🆕 本次新开仓: 7 笔 | ⚖️ 本次新结算: 0 笔
