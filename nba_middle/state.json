@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-29",
-    "used": 9
+    "used": 10
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -70,7 +70,59 @@
     "401910209:SETTLED": "2026-12-29T04:31:30Z",
     "401910210:HALFTIME": "2026-12-29T04:46:33Z",
     "401910210:Q3_END": "2026-12-29T05:34:38Z",
-    "401910210:SETTLED": "2026-12-29T10:23:53Z"
+    "401910210:SETTLED": "2026-12-29T10:23:53Z",
+    "401910211:PREGAME": "2026-12-29T23:35:35Z",
+    "401910212:PREGAME": "2026-12-29T23:35:35Z",
+    "401910213:PREGAME": "2026-12-29T23:35:35Z"
   },
-  "open_positions": {}
+  "open_positions": {
+    "401910211": {
+      "trade_id": "NBA-20261230-401910211",
+      "game_id": "401910211",
+      "game_date": "2026-12-30",
+      "matchup": "CHI@ATL",
+      "leg1": {
+        "time_utc": "2026-12-29T23:35:35Z",
+        "side": "UNDER",
+        "line": 234.0,
+        "raw_odds": 1.97,
+        "fill_odds": 1.94,
+        "stake": 40.0,
+        "api_age_sec": 4.15
+      },
+      "leg2": null
+    },
+    "401910212": {
+      "trade_id": "NBA-20261230-401910212",
+      "game_id": "401910212",
+      "game_date": "2026-12-30",
+      "matchup": "ORL@CHA",
+      "leg1": {
+        "time_utc": "2026-12-29T23:35:35Z",
+        "side": "UNDER",
+        "line": 203.5,
+        "raw_odds": 2.02,
+        "fill_odds": 1.99,
+        "stake": 40.0,
+        "api_age_sec": 4.15
+      },
+      "leg2": null
+    },
+    "401910213": {
+      "trade_id": "NBA-20261230-401910213",
+      "game_id": "401910213",
+      "game_date": "2026-12-30",
+      "matchup": "LAC@IND",
+      "leg1": {
+        "time_utc": "2026-12-29T23:35:35Z",
+        "side": "OVER",
+        "line": 220.5,
+        "raw_odds": 1.94,
+        "fill_odds": 1.91,
+        "stake": 40.0,
+        "api_age_sec": 4.15
+      },
+      "leg2": null
+    }
+  }
 }
