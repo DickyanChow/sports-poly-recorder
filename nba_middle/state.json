@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 2015.2,
+  "balance": 2052.4,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": 15.2,
-  "hold_realized_pnl": 65.2,
+  "realized_pnl": 52.4,
+  "hold_realized_pnl": 102.4,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-29",
@@ -66,25 +66,10 @@
     "401910209:HALFTIME": "2026-12-29T03:07:16Z",
     "401910208:SETTLED": "2026-12-29T03:40:21Z",
     "401910209:Q3_END": "2026-12-29T03:52:23Z",
-    "401910210:Q1_END": "2026-12-29T04:13:27Z"
+    "401910210:Q1_END": "2026-12-29T04:13:27Z",
+    "401910209:SETTLED": "2026-12-29T04:31:30Z"
   },
   "open_positions": {
-    "401910209": {
-      "trade_id": "NBA-20261229-401910209",
-      "game_id": "401910209",
-      "game_date": "2026-12-29",
-      "matchup": "GS@PHX",
-      "leg1": {
-        "time_utc": "2026-12-29T01:37:02Z",
-        "side": "UNDER",
-        "line": 219.5,
-        "raw_odds": 1.96,
-        "fill_odds": 1.93,
-        "stake": 40.0,
-        "api_age_sec": 8.13
-      },
-      "leg2": null
-    },
     "401910210": {
       "trade_id": "NBA-20261229-401910210",
       "game_id": "401910210",
