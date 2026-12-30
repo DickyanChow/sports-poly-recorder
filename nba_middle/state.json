@@ -8,8 +8,8 @@
   "hold_realized_pnl": 62.4,
   "daily_credit_limit": 50,
   "api_credits": {
-    "date": "2026-12-29",
-    "used": 10
+    "date": "2026-12-30",
+    "used": 1
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -73,7 +73,11 @@
     "401910210:SETTLED": "2026-12-29T10:23:53Z",
     "401910211:PREGAME": "2026-12-29T23:35:35Z",
     "401910212:PREGAME": "2026-12-29T23:35:35Z",
-    "401910213:PREGAME": "2026-12-29T23:35:35Z"
+    "401910213:PREGAME": "2026-12-29T23:35:35Z",
+    "401910214:PREGAME": "2026-12-30T00:35:42Z",
+    "401910215:PREGAME": "2026-12-30T00:35:42Z",
+    "401910216:PREGAME": "2026-12-30T00:35:42Z",
+    "401910212:Q1_END": "2026-12-30T00:35:42Z"
   },
   "open_positions": {
     "401910211": {
@@ -121,6 +125,54 @@
         "fill_odds": 1.91,
         "stake": 40.0,
         "api_age_sec": 4.15
+      },
+      "leg2": null
+    },
+    "401910214": {
+      "trade_id": "NBA-20261230-401910214",
+      "game_id": "401910214",
+      "game_date": "2026-12-30",
+      "matchup": "MIA@DAL",
+      "leg1": {
+        "time_utc": "2026-12-30T00:35:42Z",
+        "side": "OVER",
+        "line": 230.5,
+        "raw_odds": 1.96,
+        "fill_odds": 1.93,
+        "stake": 40.0,
+        "api_age_sec": 10.83
+      },
+      "leg2": null
+    },
+    "401910215": {
+      "trade_id": "NBA-20261230-401910215",
+      "game_id": "401910215",
+      "game_date": "2026-12-30",
+      "matchup": "SA@MEM",
+      "leg1": {
+        "time_utc": "2026-12-30T00:35:42Z",
+        "side": "UNDER",
+        "line": 218.0,
+        "raw_odds": 2.01,
+        "fill_odds": 1.98,
+        "stake": 40.0,
+        "api_age_sec": 10.83
+      },
+      "leg2": null
+    },
+    "401910216": {
+      "trade_id": "NBA-20261230-401910216",
+      "game_id": "401910216",
+      "game_date": "2026-12-30",
+      "matchup": "MIL@OKC",
+      "leg1": {
+        "time_utc": "2026-12-30T00:35:42Z",
+        "side": "OVER",
+        "line": 226.5,
+        "raw_odds": 1.94,
+        "fill_odds": 1.91,
+        "stake": 40.0,
+        "api_age_sec": 10.83
       },
       "leg2": null
     }
