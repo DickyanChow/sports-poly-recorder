@@ -1,15 +1,15 @@
 {
   "paper_only": true,
-  "balance": 2085.6,
+  "balance": 2082.0,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": 85.6,
-  "hold_realized_pnl": 139.6,
+  "realized_pnl": 82.0,
+  "hold_realized_pnl": 176.0,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-30",
-    "used": 12
+    "used": 13
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -90,35 +90,12 @@
     "401910215:HALFTIME": "2026-12-30T02:15:11Z",
     "401910214:HALFTIME": "2026-12-30T02:18:14Z",
     "401910212:SETTLED": "2026-12-30T02:30:16Z",
-    "401910211:SETTLED": "2026-12-30T02:33:18Z"
+    "401910211:SETTLED": "2026-12-30T02:33:18Z",
+    "401910213:SETTLED": "2026-12-30T02:36:20Z",
+    "401910217:PREGAME": "2026-12-30T02:36:20Z",
+    "401910218:PREGAME": "2026-12-30T02:36:20Z"
   },
   "open_positions": {
-    "401910213": {
-      "trade_id": "NBA-20261230-401910213",
-      "game_id": "401910213",
-      "game_date": "2026-12-30",
-      "matchup": "LAC@IND",
-      "leg1": {
-        "time_utc": "2026-12-29T23:35:35Z",
-        "side": "OVER",
-        "line": 220.5,
-        "raw_odds": 1.94,
-        "fill_odds": 1.91,
-        "stake": 40.0,
-        "api_age_sec": 4.15
-      },
-      "leg2": {
-        "node": "HALFTIME",
-        "time_utc": "2026-12-30T01:05:49Z",
-        "side": "UNDER",
-        "line": 230.0,
-        "raw_odds": 1.93,
-        "fill_odds": 1.9,
-        "stake": 40.0,
-        "api_age_sec": 4.95,
-        "middle_width": 9.5
-      }
-    },
     "401910214": {
       "trade_id": "NBA-20261230-401910214",
       "game_id": "401910214",
@@ -174,6 +151,38 @@
         "fill_odds": 1.91,
         "stake": 40.0,
         "api_age_sec": 10.83
+      },
+      "leg2": null
+    },
+    "401910217": {
+      "trade_id": "NBA-20261230-401910217",
+      "game_id": "401910217",
+      "game_date": "2026-12-30",
+      "matchup": "BKN@POR",
+      "leg1": {
+        "time_utc": "2026-12-30T02:36:20Z",
+        "side": "UNDER",
+        "line": 223.0,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 10.63
+      },
+      "leg2": null
+    },
+    "401910218": {
+      "trade_id": "NBA-20261230-401910218",
+      "game_id": "401910218",
+      "game_date": "2026-12-30",
+      "matchup": "PHI@SAC",
+      "leg1": {
+        "time_utc": "2026-12-30T02:36:20Z",
+        "side": "OVER",
+        "line": 229.0,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 10.63
       },
       "leg2": null
     }
