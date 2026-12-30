@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-30",
-    "used": 14
+    "used": 15
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -102,7 +102,25 @@
     "401910216:SETTLED": "2026-12-30T09:44:49Z",
     "401910217:SETTLED": "2026-12-30T09:44:49Z",
     "401910218:SETTLED": "2026-12-30T09:44:49Z",
-    "401910219:SETTLED": "2026-12-30T09:44:49Z"
+    "401910219:SETTLED": "2026-12-30T09:44:49Z",
+    "401910220:PREGAME": "2026-12-30T23:36:40Z"
   },
-  "open_positions": {}
+  "open_positions": {
+    "401910220": {
+      "trade_id": "NBA-20261231-401910220",
+      "game_id": "401910220",
+      "game_date": "2026-12-31",
+      "matchup": "NO@DET",
+      "leg1": {
+        "time_utc": "2026-12-30T23:36:40Z",
+        "side": "UNDER",
+        "line": 217.5,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 8.89
+      },
+      "leg2": null
+    }
+  }
 }
