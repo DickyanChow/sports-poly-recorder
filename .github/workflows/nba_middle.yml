@@ -1,14 +1,16 @@
 name: NBA Middle Paper Engine V2
 
 on:
-  schedule:
-    # UTC 16:30 (北京时间 00:30)
-    - cron: '30 16 * * *'
-    # UTC 21:30 (北京时间 05:30)
-    - cron: '30 21 * * *'
-    # UTC 02:30 (北京时间 10:30)
-    - cron: '30 2 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: single (1 cycle) or loop (17400s / 4h50m self-loop every 180s)"
+        required: false
+        default: "single"
+        type: choice
+        options:
+          - single
+          - loop
 
 permissions:
   contents: write
@@ -34,7 +36,7 @@ jobs:
         timeout-minutes: 300
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ inputs.mode }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -69,8 +71,8 @@ jobs:
               echo "No changes in nba_middle/ to commit."
             fi
 
-            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-              echo "workflow_dispatch triggered: completed 1 cycle, exiting."
+            if [ "$RUN_MODE" != "loop" ]; then
+              echo "Run mode is '${RUN_MODE:-single}': completed 1 cycle, exiting."
               break
             fi
 
