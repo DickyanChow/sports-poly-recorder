@@ -209,12 +209,12 @@ class TestNBAMiddleEngine(unittest.TestCase):
         self.assertTrue(summary2["skipped_no_active_nodes"])
 
     def test_stale_quote_skipped_without_fill(self) -> None:
-        """Quotes with api_age_sec > 15 must log STALE_QUOTE and NOT fill."""
+        """Quotes with api_age_sec > 30 must log STALE_QUOTE and NOT fill."""
         now = datetime(2026, 12, 26, 20, 0, 0, tzinfo=timezone.utc)
         espn_data = {"events": [make_espn_event(commence_time="2026-12-26T20:15:00Z")]}
         stale_odds = [
             make_odds_event(
-                last_update="2026-12-26T19:59:40Z",  # 20s old > 15s
+                last_update="2026-12-26T19:59:25Z",  # 35s old > 30s
             )
         ]
 

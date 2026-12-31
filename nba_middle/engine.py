@@ -5,7 +5,7 @@ Unattended, state-driven NBA totals middle paper-trading engine:
 - Credit-guarded The Odds API (Pinnacle `totals` main line only) invoked ONLY when at least
   one game is at an actionable node (PREGAME 5-25 min window or Q1_END / HALFTIME / Q3_END).
 - Strict risk controls: PAPER_ONLY, fixed 40.0 stake/leg, 0.03 slippage, daily credit fuse (50),
-  quote staleness gate (>15s -> STALE_QUOTE), physical score sanity check (REJECTED_PHYSICAL),
+  quote staleness gate (>30s -> STALE_QUOTE), physical score sanity check (REJECTED_PHYSICAL),
   no backfilling (EXECUTION_MISSED), automatic Final settlement, and hold_pnl control group.
 """
 
@@ -36,7 +36,7 @@ PREGAME_MAX_MINUTES: float = 25.0
 
 MIDDLE_MIN_WIDTH: float = 8.0
 MIDDLE_MIN_FILL_ODDS: float = 1.80
-MAX_QUOTE_AGE_SEC: float = 15.0
+MAX_QUOTE_AGE_SEC: float = 30.0
 
 ESPN_NBA_SCOREBOARD_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
@@ -1065,7 +1065,7 @@ def run_cycle(
         fill_odds = apply_slippage(raw_odds, SLIPPAGE)
         width = compute_middle_width(leg1["side"], float(leg1["line"]), float(quote["line"]))
 
-        # 8a. Quote freshness gate (> 15s -> STALE_QUOTE, skip without filling)
+        # 8a. Quote freshness gate (> 30s -> STALE_QUOTE, skip without filling)
         if quote["api_age_sec"] > MAX_QUOTE_AGE_SEC:
             _log(
                 game,
