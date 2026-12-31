@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 1944.0,
+  "balance": 2018.8,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -56.0,
-  "hold_realized_pnl": 6.8,
+  "realized_pnl": 18.8,
+  "hold_realized_pnl": 46.4,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
@@ -127,35 +127,10 @@
     "401910223:Q3_END": "2026-12-31T03:54:48Z",
     "401910225:HALFTIME": "2026-12-31T04:06:51Z",
     "401910223:SETTLED": "2026-12-31T04:36:55Z",
-    "401910225:Q3_END": "2026-12-31T04:51:58Z"
+    "401910225:Q3_END": "2026-12-31T04:51:58Z",
+    "401910224:SETTLED": "2026-12-31T04:58:01Z"
   },
   "open_positions": {
-    "401910224": {
-      "trade_id": "NBA-20261231-401910224",
-      "game_id": "401910224",
-      "game_date": "2026-12-31",
-      "matchup": "NY@UTAH",
-      "leg1": {
-        "time_utc": "2026-12-31T01:37:01Z",
-        "side": "OVER",
-        "line": 225.0,
-        "raw_odds": 2.02,
-        "fill_odds": 1.99,
-        "stake": 40.0,
-        "api_age_sec": 11.41
-      },
-      "leg2": {
-        "node": "Q1_END",
-        "time_utc": "2026-12-31T02:42:32Z",
-        "side": "UNDER",
-        "line": 235.5,
-        "raw_odds": 1.91,
-        "fill_odds": 1.88,
-        "stake": 40.0,
-        "api_age_sec": 10.18,
-        "middle_width": 10.5
-      }
-    },
     "401910225": {
       "trade_id": "NBA-20261231-401910225",
       "game_id": "401910225",
