@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 2016.4,
+  "balance": 1936.4,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": 16.4,
-  "hold_realized_pnl": 6.4,
+  "realized_pnl": -63.6,
+  "hold_realized_pnl": -73.6,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
@@ -149,41 +149,11 @@
     "401910228:Q3_END": "2026-12-31T21:51:30Z",
     "401910229:Q3_END": "2026-12-31T21:54:31Z",
     "401910230:HALFTIME": "2026-12-31T22:12:34Z",
-    "401910227:SETTLED": "2026-12-31T22:18:36Z"
+    "401910227:SETTLED": "2026-12-31T22:18:36Z",
+    "401910228:SETTLED": "2026-12-31T22:24:37Z",
+    "401910229:SETTLED": "2026-12-31T22:24:37Z"
   },
   "open_positions": {
-    "401910228": {
-      "trade_id": "NBA-20261231-401910228",
-      "game_id": "401910228",
-      "game_date": "2026-12-31",
-      "matchup": "LAC@CLE",
-      "leg1": {
-        "time_utc": "2026-12-31T19:37:07Z",
-        "side": "UNDER",
-        "line": 229.5,
-        "raw_odds": 1.94,
-        "fill_odds": 1.91,
-        "stake": 40.0,
-        "api_age_sec": 9.85
-      },
-      "leg2": null
-    },
-    "401910229": {
-      "trade_id": "NBA-20261231-401910229",
-      "game_id": "401910229",
-      "game_date": "2026-12-31",
-      "matchup": "ORL@IND",
-      "leg1": {
-        "time_utc": "2026-12-31T19:37:07Z",
-        "side": "UNDER",
-        "line": 216.5,
-        "raw_odds": 2.02,
-        "fill_odds": 1.99,
-        "stake": 40.0,
-        "api_age_sec": 9.85
-      },
-      "leg2": null
-    },
     "401910230": {
       "trade_id": "NBA-20261231-401910230",
       "game_id": "401910230",
