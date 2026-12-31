@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
-    "used": 1
+    "used": 2
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -104,7 +104,8 @@
     "401910218:SETTLED": "2026-12-30T09:44:49Z",
     "401910219:SETTLED": "2026-12-30T09:44:49Z",
     "401910220:PREGAME": "2026-12-30T23:36:40Z",
-    "401910221:PREGAME": "2026-12-31T00:06:45Z"
+    "401910221:PREGAME": "2026-12-31T00:06:45Z",
+    "401910222:PREGAME": "2026-12-31T00:36:48Z"
   },
   "open_positions": {
     "401910220": {
@@ -136,6 +137,22 @@
         "fill_odds": 2.0,
         "stake": 40.0,
         "api_age_sec": 9.08
+      },
+      "leg2": null
+    },
+    "401910222": {
+      "trade_id": "NBA-20261231-401910222",
+      "game_id": "401910222",
+      "game_date": "2026-12-31",
+      "matchup": "BOS@CHI",
+      "leg1": {
+        "time_utc": "2026-12-31T00:36:48Z",
+        "side": "OVER",
+        "line": 227.0,
+        "raw_odds": 1.94,
+        "fill_odds": 1.91,
+        "stake": 40.0,
+        "api_age_sec": 11.62
       },
       "leg2": null
     }
