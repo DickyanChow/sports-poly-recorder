@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
-    "used": 5
+    "used": 6
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -108,7 +108,9 @@
     "401910222:PREGAME": "2026-12-31T00:36:48Z",
     "401910220:Q1_END": "2026-12-31T00:42:52Z",
     "401910221:Q1_END": "2026-12-31T01:12:55Z",
-    "401910220:HALFTIME": "2026-12-31T01:15:58Z"
+    "401910220:HALFTIME": "2026-12-31T01:15:58Z",
+    "401910223:PREGAME": "2026-12-31T01:37:01Z",
+    "401910224:PREGAME": "2026-12-31T01:37:01Z"
   },
   "open_positions": {
     "401910220": {
@@ -156,6 +158,38 @@
         "fill_odds": 1.91,
         "stake": 40.0,
         "api_age_sec": 11.62
+      },
+      "leg2": null
+    },
+    "401910223": {
+      "trade_id": "NBA-20261231-401910223",
+      "game_id": "401910223",
+      "game_date": "2026-12-31",
+      "matchup": "PHI@PHX",
+      "leg1": {
+        "time_utc": "2026-12-31T01:37:01Z",
+        "side": "OVER",
+        "line": 221.5,
+        "raw_odds": 1.97,
+        "fill_odds": 1.94,
+        "stake": 40.0,
+        "api_age_sec": 11.41
+      },
+      "leg2": null
+    },
+    "401910224": {
+      "trade_id": "NBA-20261231-401910224",
+      "game_id": "401910224",
+      "game_date": "2026-12-31",
+      "matchup": "NY@UTAH",
+      "leg1": {
+        "time_utc": "2026-12-31T01:37:01Z",
+        "side": "OVER",
+        "line": 225.0,
+        "raw_odds": 2.02,
+        "fill_odds": 1.99,
+        "stake": 40.0,
+        "api_age_sec": 11.41
       },
       "leg2": null
     }
