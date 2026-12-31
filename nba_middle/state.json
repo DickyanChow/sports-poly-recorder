@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
-    "used": 7
+    "used": 8
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -111,7 +111,8 @@
     "401910220:HALFTIME": "2026-12-31T01:15:58Z",
     "401910223:PREGAME": "2026-12-31T01:37:01Z",
     "401910224:PREGAME": "2026-12-31T01:37:01Z",
-    "401910222:Q1_END": "2026-12-31T01:40:03Z"
+    "401910222:Q1_END": "2026-12-31T01:40:03Z",
+    "401910221:HALFTIME": "2026-12-31T01:49:05Z"
   },
   "open_positions": {
     "401910220": {
@@ -144,7 +145,17 @@
         "stake": 40.0,
         "api_age_sec": 9.08
       },
-      "leg2": null
+      "leg2": {
+        "node": "HALFTIME",
+        "time_utc": "2026-12-31T01:49:05Z",
+        "side": "UNDER",
+        "line": 228.5,
+        "raw_odds": 1.88,
+        "fill_odds": 1.85,
+        "stake": 40.0,
+        "api_age_sec": 3.17,
+        "middle_width": 9.0
+      }
     },
     "401910222": {
       "trade_id": "NBA-20261231-401910222",
