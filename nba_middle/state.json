@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 1986.4,
+  "balance": 1946.4,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -13.6,
-  "hold_realized_pnl": 9.2,
+  "realized_pnl": -53.6,
+  "hold_realized_pnl": -30.8,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
@@ -121,25 +121,10 @@
     "401910224:Q1_END": "2026-12-31T02:42:32Z",
     "401910222:Q3_END": "2026-12-31T02:57:36Z",
     "401910221:SETTLED": "2026-12-31T03:09:39Z",
-    "401910223:HALFTIME": "2026-12-31T03:09:39Z"
+    "401910223:HALFTIME": "2026-12-31T03:09:39Z",
+    "401910222:SETTLED": "2026-12-31T03:24:42Z"
   },
   "open_positions": {
-    "401910222": {
-      "trade_id": "NBA-20261231-401910222",
-      "game_id": "401910222",
-      "game_date": "2026-12-31",
-      "matchup": "BOS@CHI",
-      "leg1": {
-        "time_utc": "2026-12-31T00:36:48Z",
-        "side": "OVER",
-        "line": 227.0,
-        "raw_odds": 1.94,
-        "fill_odds": 1.91,
-        "stake": 40.0,
-        "api_age_sec": 11.62
-      },
-      "leg2": null
-    },
     "401910223": {
       "trade_id": "NBA-20261231-401910223",
       "game_id": "401910223",
