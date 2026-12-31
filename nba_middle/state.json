@@ -1,15 +1,15 @@
 {
   "paper_only": true,
-  "balance": 1936.4,
+  "balance": 1976.0,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -63.6,
-  "hold_realized_pnl": -73.6,
+  "realized_pnl": -24.0,
+  "hold_realized_pnl": -34.0,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
-    "used": 33
+    "used": 34
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -153,25 +153,11 @@
     "401910228:SETTLED": "2026-12-31T22:24:37Z",
     "401910229:SETTLED": "2026-12-31T22:24:37Z",
     "401910231:PREGAME": "2026-12-31T22:36:39Z",
-    "401910230:Q3_END": "2026-12-31T22:57:44Z"
+    "401910230:Q3_END": "2026-12-31T22:57:44Z",
+    "401910230:SETTLED": "2026-12-31T23:36:48Z",
+    "401910231:Q1_END": "2026-12-31T23:36:48Z"
   },
   "open_positions": {
-    "401910230": {
-      "trade_id": "NBA-20261231-401910230",
-      "game_id": "401910230",
-      "game_date": "2026-12-31",
-      "matchup": "DEN@MIN",
-      "leg1": {
-        "time_utc": "2026-12-31T20:37:14Z",
-        "side": "OVER",
-        "line": 230.5,
-        "raw_odds": 2.02,
-        "fill_odds": 1.99,
-        "stake": 40.0,
-        "api_age_sec": 8.42
-      },
-      "leg2": null
-    },
     "401910231": {
       "trade_id": "NBA-20261231-401910231",
       "game_id": "401910231",
