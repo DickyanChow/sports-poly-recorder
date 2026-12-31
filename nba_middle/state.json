@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 2018.8,
+  "balance": 1978.8,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": 18.8,
-  "hold_realized_pnl": 46.4,
+  "realized_pnl": -21.2,
+  "hold_realized_pnl": 6.4,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
@@ -128,24 +128,8 @@
     "401910225:HALFTIME": "2026-12-31T04:06:51Z",
     "401910223:SETTLED": "2026-12-31T04:36:55Z",
     "401910225:Q3_END": "2026-12-31T04:51:58Z",
-    "401910224:SETTLED": "2026-12-31T04:58:01Z"
+    "401910224:SETTLED": "2026-12-31T04:58:01Z",
+    "401910225:SETTLED": "2026-12-31T05:31:05Z"
   },
-  "open_positions": {
-    "401910225": {
-      "trade_id": "NBA-20261231-401910225",
-      "game_id": "401910225",
-      "game_date": "2026-12-31",
-      "matchup": "HOU@GS",
-      "leg1": {
-        "time_utc": "2026-12-31T02:36:27Z",
-        "side": "OVER",
-        "line": 222.0,
-        "raw_odds": 1.97,
-        "fill_odds": 1.94,
-        "stake": 40.0,
-        "api_age_sec": 3.92
-      },
-      "leg2": null
-    }
-  }
+  "open_positions": {}
 }
