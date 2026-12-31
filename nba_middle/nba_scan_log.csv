@@ -130,3 +130,4 @@ timestamp_utc,game_id,matchup,node,event_status,period,clock,away_score,home_sco
 2026-12-31T04:58:01Z,401910224,NY@UTAH,FINAL,Final,4,0.0,115,111,SETTLED,MIDDLE_HIT|pnl=74.8|hold_pnl=39.6,OVER,225.0,,,,,,19
 2026-12-31T05:31:05Z,401910225,HOU@GS,FINAL,Final,4,0.0,105,106,SETTLED,HOLD_LOSS|pnl=-40.0|hold_pnl=-40.0,OVER,222.0,,,,,,19
 2026-12-31T07:13:17Z,,,,,,,,,ESPN_ERROR,<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)>,,,,,,,,19
+2026-12-31T17:36:55Z,401910226,SA@CHA,PREGAME,12/31 - 1:00 PM EST,0,0.0,0,0,FILLED_LEG1,mins_to_tip=23.1,OVER,206.5,206.5,,2.03,2.0,5.85,20
