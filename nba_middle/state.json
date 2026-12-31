@@ -1,15 +1,15 @@
 {
   "paper_only": true,
-  "balance": 1992.4,
+  "balance": 1986.4,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -7.6,
-  "hold_realized_pnl": 49.2,
+  "realized_pnl": -13.6,
+  "hold_realized_pnl": 9.2,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
-    "used": 14
+    "used": 15
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -119,35 +119,11 @@
     "401910225:PREGAME": "2026-12-31T02:36:27Z",
     "401910223:Q1_END": "2026-12-31T02:39:29Z",
     "401910224:Q1_END": "2026-12-31T02:42:32Z",
-    "401910222:Q3_END": "2026-12-31T02:57:36Z"
+    "401910222:Q3_END": "2026-12-31T02:57:36Z",
+    "401910221:SETTLED": "2026-12-31T03:09:39Z",
+    "401910223:HALFTIME": "2026-12-31T03:09:39Z"
   },
   "open_positions": {
-    "401910221": {
-      "trade_id": "NBA-20261231-401910221",
-      "game_id": "401910221",
-      "game_date": "2026-12-31",
-      "matchup": "WSH@TOR",
-      "leg1": {
-        "time_utc": "2026-12-31T00:06:45Z",
-        "side": "OVER",
-        "line": 219.5,
-        "raw_odds": 2.03,
-        "fill_odds": 2.0,
-        "stake": 40.0,
-        "api_age_sec": 9.08
-      },
-      "leg2": {
-        "node": "HALFTIME",
-        "time_utc": "2026-12-31T01:49:05Z",
-        "side": "UNDER",
-        "line": 228.5,
-        "raw_odds": 1.88,
-        "fill_odds": 1.85,
-        "stake": 40.0,
-        "api_age_sec": 3.17,
-        "middle_width": 9.0
-      }
-    },
     "401910222": {
       "trade_id": "NBA-20261231-401910222",
       "game_id": "401910222",
