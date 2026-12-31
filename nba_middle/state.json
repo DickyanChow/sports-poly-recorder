@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 1946.4,
+  "balance": 1944.0,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -53.6,
-  "hold_realized_pnl": -30.8,
+  "realized_pnl": -56.0,
+  "hold_realized_pnl": 6.8,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
@@ -125,35 +125,10 @@
     "401910222:SETTLED": "2026-12-31T03:24:42Z",
     "401910225:Q1_END": "2026-12-31T03:39:45Z",
     "401910223:Q3_END": "2026-12-31T03:54:48Z",
-    "401910225:HALFTIME": "2026-12-31T04:06:51Z"
+    "401910225:HALFTIME": "2026-12-31T04:06:51Z",
+    "401910223:SETTLED": "2026-12-31T04:36:55Z"
   },
   "open_positions": {
-    "401910223": {
-      "trade_id": "NBA-20261231-401910223",
-      "game_id": "401910223",
-      "game_date": "2026-12-31",
-      "matchup": "PHI@PHX",
-      "leg1": {
-        "time_utc": "2026-12-31T01:37:01Z",
-        "side": "OVER",
-        "line": 221.5,
-        "raw_odds": 1.97,
-        "fill_odds": 1.94,
-        "stake": 40.0,
-        "api_age_sec": 11.41
-      },
-      "leg2": {
-        "node": "Q3_END",
-        "time_utc": "2026-12-31T03:54:48Z",
-        "side": "UNDER",
-        "line": 230.5,
-        "raw_odds": 1.92,
-        "fill_odds": 1.89,
-        "stake": 40.0,
-        "api_age_sec": 14.44,
-        "middle_width": 9.0
-      }
-    },
     "401910224": {
       "trade_id": "NBA-20261231-401910224",
       "game_id": "401910224",
