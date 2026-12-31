@@ -8,8 +8,8 @@
   "hold_realized_pnl": 12.4,
   "daily_credit_limit": 50,
   "api_credits": {
-    "date": "2026-12-30",
-    "used": 15
+    "date": "2026-12-31",
+    "used": 1
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -103,7 +103,8 @@
     "401910217:SETTLED": "2026-12-30T09:44:49Z",
     "401910218:SETTLED": "2026-12-30T09:44:49Z",
     "401910219:SETTLED": "2026-12-30T09:44:49Z",
-    "401910220:PREGAME": "2026-12-30T23:36:40Z"
+    "401910220:PREGAME": "2026-12-30T23:36:40Z",
+    "401910221:PREGAME": "2026-12-31T00:06:45Z"
   },
   "open_positions": {
     "401910220": {
@@ -119,6 +120,22 @@
         "fill_odds": 1.92,
         "stake": 40.0,
         "api_age_sec": 8.89
+      },
+      "leg2": null
+    },
+    "401910221": {
+      "trade_id": "NBA-20261231-401910221",
+      "game_id": "401910221",
+      "game_date": "2026-12-31",
+      "matchup": "WSH@TOR",
+      "leg1": {
+        "time_utc": "2026-12-31T00:06:45Z",
+        "side": "OVER",
+        "line": 219.5,
+        "raw_odds": 2.03,
+        "fill_odds": 2.0,
+        "stake": 40.0,
+        "api_age_sec": 9.08
       },
       "leg2": null
     }
