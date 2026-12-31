@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2026-12-31",
-    "used": 22
+    "used": 23
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -132,7 +132,10 @@
     "401910225:SETTLED": "2026-12-31T05:31:05Z",
     "401910226:PREGAME": "2026-12-31T17:36:55Z",
     "401910226:Q1_END": "2026-12-31T18:37:01Z",
-    "401910226:HALFTIME": "2026-12-31T19:10:05Z"
+    "401910226:HALFTIME": "2026-12-31T19:10:05Z",
+    "401910227:PREGAME": "2026-12-31T19:37:07Z",
+    "401910228:PREGAME": "2026-12-31T19:37:07Z",
+    "401910229:PREGAME": "2026-12-31T19:37:07Z"
   },
   "open_positions": {
     "401910226": {
@@ -148,6 +151,54 @@
         "fill_odds": 2.0,
         "stake": 40.0,
         "api_age_sec": 5.85
+      },
+      "leg2": null
+    },
+    "401910227": {
+      "trade_id": "NBA-20261231-401910227",
+      "game_id": "401910227",
+      "game_date": "2026-12-31",
+      "matchup": "MIL@ATL",
+      "leg1": {
+        "time_utc": "2026-12-31T19:37:07Z",
+        "side": "UNDER",
+        "line": 228.5,
+        "raw_odds": 1.96,
+        "fill_odds": 1.93,
+        "stake": 40.0,
+        "api_age_sec": 9.85
+      },
+      "leg2": null
+    },
+    "401910228": {
+      "trade_id": "NBA-20261231-401910228",
+      "game_id": "401910228",
+      "game_date": "2026-12-31",
+      "matchup": "LAC@CLE",
+      "leg1": {
+        "time_utc": "2026-12-31T19:37:07Z",
+        "side": "UNDER",
+        "line": 229.5,
+        "raw_odds": 1.94,
+        "fill_odds": 1.91,
+        "stake": 40.0,
+        "api_age_sec": 9.85
+      },
+      "leg2": null
+    },
+    "401910229": {
+      "trade_id": "NBA-20261231-401910229",
+      "game_id": "401910229",
+      "game_date": "2026-12-31",
+      "matchup": "ORL@IND",
+      "leg1": {
+        "time_utc": "2026-12-31T19:37:07Z",
+        "side": "UNDER",
+        "line": 216.5,
+        "raw_odds": 2.02,
+        "fill_odds": 1.99,
+        "stake": 40.0,
+        "api_age_sec": 9.85
       },
       "leg2": null
     }
