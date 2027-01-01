@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-01",
-    "used": 10
+    "used": 11
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
