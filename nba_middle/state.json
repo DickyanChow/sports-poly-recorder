@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-01",
-    "used": 1
+    "used": 2
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -156,7 +156,9 @@
     "401910230:Q3_END": "2026-12-31T22:57:44Z",
     "401910230:SETTLED": "2026-12-31T23:36:48Z",
     "401910231:Q1_END": "2026-12-31T23:36:48Z",
-    "401910231:HALFTIME": "2027-01-01T00:06:51Z"
+    "401910231:HALFTIME": "2027-01-01T00:06:51Z",
+    "401910232:PREGAME": "2027-01-01T00:36:55Z",
+    "401910233:PREGAME": "2027-01-01T00:36:55Z"
   },
   "open_positions": {
     "401910231": {
@@ -172,6 +174,38 @@
         "fill_odds": 1.95,
         "stake": 40.0,
         "api_age_sec": 11.93
+      },
+      "leg2": null
+    },
+    "401910232": {
+      "trade_id": "NBA-20270101-401910232",
+      "game_id": "401910232",
+      "game_date": "2027-01-01",
+      "matchup": "LAL@NO",
+      "leg1": {
+        "time_utc": "2027-01-01T00:36:55Z",
+        "side": "OVER",
+        "line": 226.0,
+        "raw_odds": 1.94,
+        "fill_odds": 1.91,
+        "stake": 40.0,
+        "api_age_sec": 0.93
+      },
+      "leg2": null
+    },
+    "401910233": {
+      "trade_id": "NBA-20270101-401910233",
+      "game_id": "401910233",
+      "game_date": "2027-01-01",
+      "matchup": "MIA@OKC",
+      "leg1": {
+        "time_utc": "2027-01-01T00:36:55Z",
+        "side": "UNDER",
+        "line": 226.0,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 0.93
       },
       "leg2": null
     }
