@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-01",
-    "used": 14
+    "used": 15
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -172,7 +172,25 @@
     "401910232:SETTLED": "2027-01-01T03:33:44Z",
     "401910233:SETTLED": "2027-01-01T03:39:46Z",
     "401910234:Q3_END": "2027-01-01T04:03:49Z",
-    "401910234:SETTLED": "2027-01-01T04:39:54Z"
+    "401910234:SETTLED": "2027-01-01T04:39:54Z",
+    "401910235:PREGAME": "2027-01-01T21:36:29Z"
   },
-  "open_positions": {}
+  "open_positions": {
+    "401910235": {
+      "trade_id": "NBA-20270101-401910235",
+      "game_id": "401910235",
+      "game_date": "2027-01-01",
+      "matchup": "SA@WSH",
+      "leg1": {
+        "time_utc": "2027-01-01T21:36:29Z",
+        "side": "UNDER",
+        "line": 216.0,
+        "raw_odds": 1.96,
+        "fill_odds": 1.93,
+        "stake": 40.0,
+        "api_age_sec": 6.44
+      },
+      "leg2": null
+    }
+  }
 }
