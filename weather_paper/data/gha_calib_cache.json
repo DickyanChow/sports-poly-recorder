@@ -1,84 +1,84 @@
 {
-  "calib_date": "2026-12-31",
+  "calib_date": "2027-01-01",
   "stations": {
     "VHHH": {
       "city": "Hong Kong",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.723,
-      "std": 1.155,
+      "bias": 0.806,
+      "std": 1.154,
       "n": 30
     },
     "ZGGG": {
       "city": "Guangzhou",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.431,
-      "std": 1.554,
+      "bias": 0.275,
+      "std": 1.458,
       "n": 30
     },
     "ZGSZ": {
       "city": "Shenzhen",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": -0.952,
-      "std": 1.262,
+      "bias": -0.967,
+      "std": 1.308,
       "n": 30
     },
     "ZSPD": {
       "city": "Shanghai",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.384,
-      "std": 0.78,
+      "bias": 0.368,
+      "std": 0.886,
       "n": 30
     },
     "RJTT": {
       "city": "Tokyo",
       "unit": "C",
       "utc_offset": 32400,
-      "bias": 0.537,
-      "std": 0.97,
+      "bias": 0.5,
+      "std": 0.971,
       "n": 30
     },
     "NZWN": {
       "city": "Wellington",
       "unit": "C",
       "utc_offset": 46800,
-      "bias": 1.446,
-      "std": 1.022,
+      "bias": 1.512,
+      "std": 1.082,
       "n": 30
     },
     "WSSS": {
       "city": "Singapore",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.396,
-      "std": 0.949,
+      "bias": 0.427,
+      "std": 0.895,
       "n": 30
     },
     "ZBAA": {
       "city": "Beijing",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 1.1,
-      "std": 0.767,
+      "bias": 1.048,
+      "std": 0.85,
       "n": 30
     },
     "RCSS": {
       "city": "Taipei",
       "unit": "C",
       "utc_offset": 28800,
-      "bias": 0.881,
-      "std": 0.939,
+      "bias": 0.824,
+      "std": 0.974,
       "n": 30
     },
     "RKSI": {
       "city": "Seoul",
       "unit": "C",
       "utc_offset": 32400,
-      "bias": -0.048,
-      "std": 1.108,
+      "bias": -0.071,
+      "std": 0.938,
       "n": 30
     }
   }

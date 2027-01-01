@@ -1,15 +1,6 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2026-12-31 20:39 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2027-01-01 08:43 | PAPER_ONLY = True
 =========================================================================================================
 💰 初始本金: $500.00 | 当前净值: $494.51 (已实现净盈亏: $-5.49)
-📂 在途持仓: $250.00 (14 笔 OPEN) | 可用余额: $244.51 | 胜率: 71.7% (99/138)
-🆕 本次新开仓: 5 笔 | ⚖️ 本次新结算: 6 笔
-
-✅ 本次新结算明细：
-       trade_id       city target_date   side bucket_label settle_source  actual_high_u  actual_high_int       status  net_pnl_usd
-G-12290839-4502 Wellington  2026-12-31 BUY NO         23°C METAR_ROUTINE           25.0             25.0  SETTLED_WIN        15.70
-G-12290839-2D9D Wellington  2026-12-31 BUY NO         24°C METAR_ROUTINE           25.0             25.0  SETTLED_WIN         1.50
-G-12290839-DF8B  Hong Kong  2026-12-31 BUY NO         23°C METAR_ROUTINE           24.0             24.0  SETTLED_WIN        11.63
-G-12292055-A8AC  Hong Kong  2026-12-31 BUY NO         22°C METAR_ROUTINE           24.0             24.0  SETTLED_WIN         1.67
-G-12300816-FE76    Beijing  2026-12-31 BUY NO          2°C METAR_ROUTINE            2.0              2.0 SETTLED_LOSS       -25.00
-G-12302023-676C  Guangzhou  2026-12-31 BUY NO         22°C METAR_ROUTINE           23.0             23.0  SETTLED_WIN         4.29
+📂 在途持仓: $360.00 (20 笔 OPEN) | 可用余额: $134.51 | 胜率: 71.7% (99/138)
+🆕 本次新开仓: 6 笔 | ⚖️ 本次新结算: 0 笔
