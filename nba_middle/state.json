@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 1976.0,
+  "balance": 1936.0,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -24.0,
-  "hold_realized_pnl": -34.0,
+  "realized_pnl": -64.0,
+  "hold_realized_pnl": -74.0,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-01",
@@ -159,25 +159,10 @@
     "401910231:HALFTIME": "2027-01-01T00:06:51Z",
     "401910232:PREGAME": "2027-01-01T00:36:55Z",
     "401910233:PREGAME": "2027-01-01T00:36:55Z",
-    "401910231:Q3_END": "2027-01-01T00:51:58Z"
+    "401910231:Q3_END": "2027-01-01T00:51:58Z",
+    "401910231:SETTLED": "2027-01-01T01:25:02Z"
   },
   "open_positions": {
-    "401910231": {
-      "trade_id": "NBA-20261231-401910231",
-      "game_id": "401910231",
-      "game_date": "2026-12-31",
-      "matchup": "BKN@SAC",
-      "leg1": {
-        "time_utc": "2026-12-31T22:36:39Z",
-        "side": "UNDER",
-        "line": 224.5,
-        "raw_odds": 1.98,
-        "fill_odds": 1.95,
-        "stake": 40.0,
-        "api_age_sec": 11.93
-      },
-      "leg2": null
-    },
     "401910232": {
       "trade_id": "NBA-20270101-401910232",
       "game_id": "401910232",
