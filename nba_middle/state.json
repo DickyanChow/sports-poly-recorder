@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-01",
-    "used": 3
+    "used": 4
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -160,7 +160,8 @@
     "401910232:PREGAME": "2027-01-01T00:36:55Z",
     "401910233:PREGAME": "2027-01-01T00:36:55Z",
     "401910231:Q3_END": "2027-01-01T00:51:58Z",
-    "401910231:SETTLED": "2027-01-01T01:25:02Z"
+    "401910231:SETTLED": "2027-01-01T01:25:02Z",
+    "401910234:PREGAME": "2027-01-01T01:37:05Z"
   },
   "open_positions": {
     "401910232": {
@@ -192,6 +193,22 @@
         "fill_odds": 1.92,
         "stake": 40.0,
         "api_age_sec": 0.93
+      },
+      "leg2": null
+    },
+    "401910234": {
+      "trade_id": "NBA-20270101-401910234",
+      "game_id": "401910234",
+      "game_date": "2027-01-01",
+      "matchup": "NY@PHX",
+      "leg1": {
+        "time_utc": "2027-01-01T01:37:05Z",
+        "side": "UNDER",
+        "line": 214.0,
+        "raw_odds": 2.01,
+        "fill_odds": 1.98,
+        "stake": 40.0,
+        "api_age_sec": 11.19
       },
       "leg2": null
     }
