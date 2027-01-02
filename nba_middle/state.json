@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-02",
-    "used": 6
+    "used": 7
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -186,7 +186,8 @@
     "401910237:Q1_END": "2027-01-02T01:09:55Z",
     "401910237:HALFTIME": "2027-01-02T01:39:58Z",
     "401910238:Q1_END": "2027-01-02T01:43:00Z",
-    "401910236:HALFTIME": "2027-01-02T01:46:02Z"
+    "401910236:HALFTIME": "2027-01-02T01:46:02Z",
+    "401910240:PREGAME": "2027-01-02T02:07:05Z"
   },
   "open_positions": {
     "401910236": {
@@ -250,6 +251,22 @@
         "fill_odds": 1.91,
         "stake": 40.0,
         "api_age_sec": 7.3
+      },
+      "leg2": null
+    },
+    "401910240": {
+      "trade_id": "NBA-20270102-401910240",
+      "game_id": "401910240",
+      "game_date": "2027-01-02",
+      "matchup": "BOS@UTAH",
+      "leg1": {
+        "time_utc": "2027-01-02T02:07:05Z",
+        "side": "OVER",
+        "line": 224.0,
+        "raw_odds": 1.97,
+        "fill_odds": 1.94,
+        "stake": 40.0,
+        "api_age_sec": 10.25
       },
       "leg2": null
     }
