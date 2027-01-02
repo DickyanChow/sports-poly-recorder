@@ -1,6 +1,17 @@
 =========================================================================================================
-🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2027-01-02 08:05 | PAPER_ONLY = True
+🤖 GitHub Actions V2.1（纯 BUY NO 实盘口径版）模拟战报 | UTC 2027-01-02 19:02 | PAPER_ONLY = True
 =========================================================================================================
-💰 初始本金: $500.00 | 当前净值: $464.70 (已实现净盈亏: $-35.30)
-📂 在途持仓: $305.00 (17 笔 OPEN) | 可用余额: $159.70 | 胜率: 71.4% (105/147)
-🆕 本次新开仓: 1 笔 | ⚖️ 本次新结算: 0 笔
+💰 初始本金: $500.00 | 当前净值: $524.72 (已实现净盈亏: $+24.72)
+📂 在途持仓: $220.00 (12 笔 OPEN) | 可用余额: $304.72 | 胜率: 72.9% (113/155)
+🆕 本次新开仓: 3 笔 | ⚖️ 本次新结算: 8 笔
+
+✅ 本次新结算明细：
+       trade_id       city target_date   side bucket_label settle_source  actual_high_u  actual_high_int      status  net_pnl_usd
+G-12310817-22FF      Tokyo  2027-01-02 BUY NO         12°C METAR_ROUTINE           10.0             10.0 SETTLED_WIN         5.64
+G-12312039-CC4B      Tokyo  2027-01-02 BUY NO         11°C METAR_ROUTINE           10.0             10.0 SETTLED_WIN         6.25
+G-12312039-5740    Beijing  2027-01-02 BUY NO          5°C METAR_ROUTINE            4.0              4.0 SETTLED_WIN        20.05
+G-12312039-DFFD  Hong Kong  2027-01-02 BUY NO         17°C METAR_ROUTINE           18.0             18.0 SETTLED_WIN        13.85
+G-12312039-57F7    Beijing  2027-01-02 BUY NO          6°C METAR_ROUTINE            4.0              4.0 SETTLED_WIN         0.73
+G-01010843-153F Wellington  2027-01-02 BUY NO         22°C METAR_ROUTINE           21.0             21.0 SETTLED_WIN         5.64
+G-01010843-97E6     Taipei  2027-01-02 BUY NO         13°C METAR_ROUTINE           14.0             14.0 SETTLED_WIN         6.36
+G-01010843-BD4F  Hong Kong  2027-01-02 BUY NO         16°C METAR_ROUTINE           18.0             18.0 SETTLED_WIN         1.50
