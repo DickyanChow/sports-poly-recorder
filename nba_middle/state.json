@@ -1,15 +1,15 @@
 {
   "paper_only": true,
-  "balance": 1880.0,
+  "balance": 1840.0,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -120.0,
-  "hold_realized_pnl": -122.8,
+  "realized_pnl": -160.0,
+  "hold_realized_pnl": -162.8,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-02",
-    "used": 16
+    "used": 17
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -197,25 +197,11 @@
     "401910237:SETTLED": "2027-01-02T03:03:32Z",
     "401910240:Q1_END": "2027-01-02T03:06:34Z",
     "401910239:Q3_END": "2027-01-02T03:24:37Z",
-    "401910238:SETTLED": "2027-01-02T03:27:40Z"
+    "401910238:SETTLED": "2027-01-02T03:27:40Z",
+    "401910239:SETTLED": "2027-01-02T03:54:50Z",
+    "401910240:HALFTIME": "2027-01-02T03:54:50Z"
   },
   "open_positions": {
-    "401910239": {
-      "trade_id": "NBA-20270102-401910239",
-      "game_id": "401910239",
-      "game_date": "2027-01-02",
-      "matchup": "DAL@HOU",
-      "leg1": {
-        "time_utc": "2027-01-02T01:06:53Z",
-        "side": "OVER",
-        "line": 220.0,
-        "raw_odds": 1.94,
-        "fill_odds": 1.91,
-        "stake": 40.0,
-        "api_age_sec": 7.3
-      },
-      "leg2": null
-    },
     "401910240": {
       "trade_id": "NBA-20270102-401910240",
       "game_id": "401910240",
@@ -230,7 +216,17 @@
         "stake": 40.0,
         "api_age_sec": 10.25
       },
-      "leg2": null
+      "leg2": {
+        "node": "HALFTIME",
+        "time_utc": "2027-01-02T03:54:50Z",
+        "side": "UNDER",
+        "line": 249.5,
+        "raw_odds": 1.95,
+        "fill_odds": 1.92,
+        "stake": 40.0,
+        "api_age_sec": 4.8,
+        "middle_width": 25.5
+      }
     }
   }
 }
