@@ -212,3 +212,4 @@ timestamp_utc,game_id,matchup,node,event_status,period,clock,away_score,home_sco
 2027-01-02T03:27:40Z,401910238,PHI@MIL,FINAL,Final,4,0.0,113,101,SETTLED,SPLIT|pnl=-2.0|hold_pnl=38.0,UNDER,229.0,,,,,,12
 2027-01-02T03:42:42Z,401910240,BOS@UTAH,HALFTIME,Halftime,2,0.1,74,64,NO_PINNACLE_QUOTE,missing_live_totals,OVER,224.0,,,,,,13
 2027-01-02T03:45:44Z,401910240,BOS@UTAH,HALFTIME,Halftime,2,0.1,74,64,NO_PINNACLE_QUOTE,missing_live_totals,OVER,224.0,,,,,,14
+2027-01-02T03:48:46Z,401910240,BOS@UTAH,HALFTIME,Halftime,2,0.1,74,64,NO_PINNACLE_QUOTE,missing_live_totals,OVER,224.0,,,,,,15
