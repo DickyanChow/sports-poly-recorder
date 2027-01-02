@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 1962.0,
+  "balance": 1882.0,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -38.0,
-  "hold_realized_pnl": -80.8,
+  "realized_pnl": -118.0,
+  "hold_realized_pnl": -160.8,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-02",
@@ -192,41 +192,11 @@
     "401910239:Q1_END": "2027-01-02T02:10:06Z",
     "401910237:Q3_END": "2027-01-02T02:30:27Z",
     "401910236:Q3_END": "2027-01-02T02:30:27Z",
-    "401910239:HALFTIME": "2027-01-02T02:42:29Z"
+    "401910239:HALFTIME": "2027-01-02T02:42:29Z",
+    "401910236:SETTLED": "2027-01-02T03:03:32Z",
+    "401910237:SETTLED": "2027-01-02T03:03:32Z"
   },
   "open_positions": {
-    "401910236": {
-      "trade_id": "NBA-20270102-401910236",
-      "game_id": "401910236",
-      "game_date": "2027-01-02",
-      "matchup": "ORL@DET",
-      "leg1": {
-        "time_utc": "2027-01-02T00:06:45Z",
-        "side": "UNDER",
-        "line": 212.0,
-        "raw_odds": 1.97,
-        "fill_odds": 1.94,
-        "stake": 40.0,
-        "api_age_sec": 18.13
-      },
-      "leg2": null
-    },
-    "401910237": {
-      "trade_id": "NBA-20270102-401910237",
-      "game_id": "401910237",
-      "game_date": "2027-01-02",
-      "matchup": "LAC@TOR",
-      "leg1": {
-        "time_utc": "2027-01-02T00:06:45Z",
-        "side": "UNDER",
-        "line": 218.0,
-        "raw_odds": 2.02,
-        "fill_odds": 1.99,
-        "stake": 40.0,
-        "api_age_sec": 18.13
-      },
-      "leg2": null
-    },
     "401910238": {
       "trade_id": "NBA-20270102-401910238",
       "game_id": "401910238",
