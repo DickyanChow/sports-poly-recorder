@@ -1,11 +1,11 @@
 {
   "paper_only": true,
-  "balance": 1840.0,
+  "balance": 1914.4,
   "initial_balance": 2000.0,
   "stake_per_leg": 40.0,
   "slippage": 0.03,
-  "realized_pnl": -160.0,
-  "hold_realized_pnl": -162.8,
+  "realized_pnl": -85.6,
+  "hold_realized_pnl": -125.2,
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-02",
@@ -199,34 +199,8 @@
     "401910239:Q3_END": "2027-01-02T03:24:37Z",
     "401910238:SETTLED": "2027-01-02T03:27:40Z",
     "401910239:SETTLED": "2027-01-02T03:54:50Z",
-    "401910240:HALFTIME": "2027-01-02T03:54:50Z"
+    "401910240:HALFTIME": "2027-01-02T03:54:50Z",
+    "401910240:SETTLED": "2027-01-02T04:54:56Z"
   },
-  "open_positions": {
-    "401910240": {
-      "trade_id": "NBA-20270102-401910240",
-      "game_id": "401910240",
-      "game_date": "2027-01-02",
-      "matchup": "BOS@UTAH",
-      "leg1": {
-        "time_utc": "2027-01-02T02:07:05Z",
-        "side": "OVER",
-        "line": 224.0,
-        "raw_odds": 1.97,
-        "fill_odds": 1.94,
-        "stake": 40.0,
-        "api_age_sec": 10.25
-      },
-      "leg2": {
-        "node": "HALFTIME",
-        "time_utc": "2027-01-02T03:54:50Z",
-        "side": "UNDER",
-        "line": 249.5,
-        "raw_odds": 1.95,
-        "fill_odds": 1.92,
-        "stake": 40.0,
-        "api_age_sec": 4.8,
-        "middle_width": 25.5
-      }
-    }
-  }
+  "open_positions": {}
 }
