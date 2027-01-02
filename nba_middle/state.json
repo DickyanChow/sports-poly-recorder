@@ -9,7 +9,7 @@
   "daily_credit_limit": 50,
   "api_credits": {
     "date": "2027-01-02",
-    "used": 1
+    "used": 2
   },
   "processed": {
     "401910188:PREGAME": "2026-12-26T20:39:36Z",
@@ -179,7 +179,8 @@
     "401910235:Q3_END": "2027-01-01T23:51:42Z",
     "401910236:PREGAME": "2027-01-02T00:06:45Z",
     "401910237:PREGAME": "2027-01-02T00:06:45Z",
-    "401910235:SETTLED": "2027-01-02T00:21:47Z"
+    "401910235:SETTLED": "2027-01-02T00:21:47Z",
+    "401910238:PREGAME": "2027-01-02T00:36:49Z"
   },
   "open_positions": {
     "401910236": {
@@ -211,6 +212,22 @@
         "fill_odds": 1.99,
         "stake": 40.0,
         "api_age_sec": 18.13
+      },
+      "leg2": null
+    },
+    "401910238": {
+      "trade_id": "NBA-20270102-401910238",
+      "game_id": "401910238",
+      "game_date": "2027-01-02",
+      "matchup": "PHI@MIL",
+      "leg1": {
+        "time_utc": "2027-01-02T00:36:49Z",
+        "side": "UNDER",
+        "line": 229.0,
+        "raw_odds": 1.98,
+        "fill_odds": 1.95,
+        "stake": 40.0,
+        "api_age_sec": 3.87
       },
       "leg2": null
     }
